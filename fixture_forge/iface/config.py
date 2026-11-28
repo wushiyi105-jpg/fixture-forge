@@ -2,6 +2,7 @@
 
 PRODUCT = {
   "name": "Fixture Forge",
+  "scope": "local",
   "slug": "fixture-forge",
   "pkg": "fixture_forge",
   "cn": "样本工坊",
