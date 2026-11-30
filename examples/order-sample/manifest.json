@@ -1,0 +1,28 @@
+{
+  "boundary_rows": 2,
+  "contract": "fixture-forge.v1",
+  "files": {
+    "expectations.csv": {
+      "bytes": 624,
+      "sha256": "a54af3dd65c6d38cb866770675633acfdbdb00bc9dbcbc6000ac1c54ce52451a"
+    },
+    "fixture.csv": {
+      "bytes": 1263,
+      "sha256": "b71981cc49c05f7e4b2ecd8371f5bd978b195b1d344a7b5e73ae005ffcca01eb"
+    },
+    "fixture.json": {
+      "bytes": 9398,
+      "sha256": "8fd084a2db08ec8748788b60f6810920a1bb5d28e9920b5a0a4bdfe67f151d4d"
+    }
+  },
+  "invalid_rows": 4,
+  "normal_rows": 8,
+  "product": "Fixture Forge",
+  "scenario_count": 6,
+  "schema": "field,type,nullable,unique,min,max,enum,label\r\norder_id,id,no,yes,,,,订单号\r\ncustomer,name,no,no,,,,客户\r\nemail,email,yes,no,,,,邮箱\r\namount,decimal,no,no,0.01,999999.99,,金额\r\nordered_on,date,no,no,,,,下单日期\r\nstatus,enum,no,no,,,new|paid|refunded,状态\r\nnote,text,yes,no,,,,备注\r\n",
+  "schema_name": "订单验收样本",
+  "seed": 20261201,
+  "test_goal": "验证金额上限、重复订单号和非法日期会被期望捕获。",
+  "total_rows": 14,
+  "version": "0.1.2"
+}

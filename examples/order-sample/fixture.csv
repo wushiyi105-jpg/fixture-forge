@@ -1,0 +1,15 @@
+order_id,customer,email,amount,ordered_on,status,note
+OI-201-001,陈晨,fixture261201001@example.com,967201.22,2026-03-10,new,备注 示例 01
+OI-201-002,朱婷,fixture261201002@example.com,993464.65,2026-03-27,paid,
+OI-201-003,齐凯,fixture261201003@example.com,229580.36,2026-04-13,refunded,备注 示例 03
+OI-201-004,王倩,fixture261201004@example.com,827666.06,2026-04-30,new,备注 示例 04
+OI-201-005,胡波,fixture261201005@example.com,96706.41,2026-05-17,paid,备注 示例 05
+OI-201-006,李明,fixture261201006@example.com,605533.19,2026-06-03,refunded,备注 示例 06
+OI-201-007,赵磊,fixture261201007@example.com,552877.47,2026-06-20,new,备注 示例 07
+OI-201-008,郭静,fixture261201008@example.com,921239.34,2026-07-07,paid,备注 示例 08
+OI-201-101,陈晨,,967201.22,2026-03-10,new,备注 示例 01
+OI-201-001,陈晨,fixture261201001@example.com,967201.22,2026-03-10,new,备注 示例 01
+OI-201-103,陈晨,fixture261201001@example.com,967201.22,2026-02-30,new,备注 示例 01
+OI-201-104,陈晨,fixture261201001@example.com,999999.99,2026-03-10,new,备注 示例 01
+OI-201-105,陈晨,fixture261201001@example.com,1000000.99,2026-03-10,new,备注 示例 01
+OI-201-106,,fixture261201001@example.com,967201.22,2026-03-10,new,备注 示例 01

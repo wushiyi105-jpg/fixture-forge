@@ -1,0 +1,15 @@
+row_no,row_id,case_type,scenario,field,expected_code,actual_codes,row_status
+1,N-01,normal,,,,,pass
+2,N-02,normal,,,,,pass
+3,N-03,normal,,,,,pass
+4,N-04,normal,,,,,pass
+5,N-05,normal,,,,,pass
+6,N-06,normal,,,,,pass
+7,N-07,normal,,,,,pass
+8,N-08,normal,,,,,pass
+9,B-01,boundary,邮箱可空,email,,,pass
+10,B-02,invalid,重复订单号,order_id,unique,unique,expected_error
+11,B-03,invalid,不存在的日期,ordered_on,date,date,expected_error
+12,B-04,boundary,上限金额,amount,,,pass
+13,B-05,invalid,超过上限,amount,max,max,expected_error
+14,B-06,invalid,必填客户为空,customer,required,required,expected_error

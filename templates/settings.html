@@ -2,23 +2,23 @@
 {% block title %}设置 · {{ p.name }}{% endblock %}
 {% block body %}
 <section class="pagehead">
-  <p class="eyebrow">本机设置</p>
-  <h1>先确认称呼和单位。</h1>
-  <p class="lede">这些设置只保存在本机 data/settings.json；模型 Key 单独加密，不写进这个文件的可读字段。</p>
+  <div><p class="eyebrow">SETTINGS / 本机单用户</p><h1>先确认称呼和单位。</h1><p class="lede">这些设置只保存在本机 data/settings.json；模型 Key 单独加密，不写进可读字段。</p></div>
+  <a class="btn btn-quiet" href="/app/me">个人主页</a>
 </section>
-<section class="grid two">
-  <article class="card">
-    <h2>工作资料</h2>
+<div class="two-col">
+  <section class="panel">
+    <div class="panel-head"><div><span class="eyebrow">PROFILE</span><h2>工作资料</h2></div></div>
     <form method="post" action="/app/settings">
-      <label>显示名<input name="display_name" value="{{ settings.display_name }}"></label>
-      <label>默认单位<input name="unit" value="{{ settings.unit }}"></label>
-      <div class="actionline"><button class="btn" type="submit">保存</button></div>
+      <label class="field"><span>显示名 <small>只影响本机页面</small></span><input name="display_name" value="{{ settings.display_name }}" maxlength="40"></label>
+      <label class="field"><span>默认单位 <small>导出时作为说明单位</small></span><input name="unit" value="{{ settings.unit }}" maxlength="20"></label>
+      <div class="actionline"><button class="btn btn-primary" type="submit">保存设置</button></div>
     </form>
-  </article>
-  <article class="card">
-    <div class="cardhead"><h2>模型连接</h2><a class="textlink" href="/app/settings/ai">打开模型设置</a></div>
-    <p class="muted">{% if ai.configured %}已配置 {{ ai.model }}{% if ai.verified %}，已验证{% endif %}。{% else %}尚未配置完整。{% endif %}</p>
-    <p class="muted">Key 以 Fernet 密文保存，页面只显示末四位。</p>
-  </article>
-</section>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><div><span class="eyebrow">MODEL</span><h2>模型连接</h2></div><a class="text-link" href="/app/settings/ai">模型设置 →</a></div>
+    <p>{% if ai.configured %}<span class="status ok">已配置 {{ ai.model }}{% if ai.verified %} · 已验证{% endif %}</span>{% else %}<span class="status warn">尚未配置完整</span>{% endif %}</p>
+    <p class="muted">Key 以 Fernet 密文保存，页面只显示末四位；配置只写本机，不自动发请求。</p>
+    <div class="note-box"><b>数据位置</b><p><code>data/fixture-forge.db</code> 保存模板和运行；<code>data/settings.json</code> 保存称呼和模型配置。删除数据库前先导出需要的样本包。</p></div>
+  </section>
+</div>
 {% endblock %}

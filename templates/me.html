@@ -1,8 +1,25 @@
 {% extends "base.html" %}
 {% block title %}个人主页 · {{ p.name }}{% endblock %}
 {% block body %}
-<main class="shell narrow">
-  <section class="hero small"><span class="rule">个人主页</span><h1>{{ settings.display_name }}</h1><p class="deck">本机身份。只有自己能打开这份记录与设置。</p></section>
-  <section class="pad"><label class="kv"><b>身份</b><span>{{ settings.display_name }}</span></label><label class="kv"><b>默认单位</b><span>{{ settings.unit }}</span></label><a class="btn ghost" href="/app/settings">编辑设置</a></section>
-</main>
+<section class="pagehead">
+  <div><p class="eyebrow">ME / 本机身份</p><h1>{{ settings.display_name }}</h1><p class="lede">本机单用户。模板、运行和设置都只在这台机器上。</p></div>
+  <a class="btn btn-quiet" href="/app/settings">编辑设置</a>
+</section>
+<div class="two-col">
+  <section class="panel">
+    <div class="panel-head"><div><span class="eyebrow">PROFILE</span><h2>资料</h2></div></div>
+    <dl class="kv">
+      <dt>显示名</dt><dd>{{ settings.display_name }}</dd>
+      <dt>默认单位</dt><dd>{{ settings.unit }}</dd>
+      <dt>数据目录</dt><dd class="mono">data/</dd>
+    </dl>
+    <p class="muted">没有在线账号、团队或权限模型；分享包前请自行脱敏。</p>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><div><span class="eyebrow">RECENT</span><h2>最近运行</h2></div><a class="text-link" href="/app/runs">全部 →</a></div>
+    <div class="run-list">
+      {% for r in runs %}<a class="run-row" href="/app/runs/{{ r.id }}"><span><b>{{ r.summary[:44] }}</b><small>{{ r.created_at[:16].replace('T',' ') }}</small></span><em>{{ r.status }}</em></a>{% else %}<div class="empty">还没有运行。</div>{% endfor %}
+    </div>
+  </section>
+</div>
 {% endblock %}

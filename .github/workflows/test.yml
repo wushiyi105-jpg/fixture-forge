@@ -1,20 +1,55 @@
 name: test
-on: [push, pull_request]
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      FIXTURE_FORGE_DB: /tmp/fixture-forge-ci.db
+      FIXTURE_FORGE_SETTINGS: /tmp/fixture-forge-settings.json
+      FIXTURE_FORGE_SECRET: /tmp/fixture-forge-secret.key
     steps:
       - uses: actions/checkout@v4
+
       - uses: astral-sh/setup-uv@v5
         with:
           python-version: "3.12"
-      - run: uv sync --locked
-      - run: uv run ruff check .
-      - name: pytest with JUnit
+
+      - name: Install locked dependencies
+        run: uv sync --locked
+
+      - name: Ruff
+        run: uv run ruff check .
+
+      - name: Migrate from empty database
+        run: |
+          rm -f "$FIXTURE_FORGE_DB"
+          uv run alembic upgrade head
+          uv run alembic current
+
+      - name: Pytest with coverage and JUnit
         run: |
           set -o pipefail
-          uv run pytest -q --junitxml=pytest.xml 2>&1 | tee pytest.log
-      - name: Test counts
+          uv run pytest -q \
+            --cov=fixture_forge \
+            --cov-branch \
+            --cov-report=term-missing \
+            --cov-report=xml:coverage.xml \
+            --cov-fail-under=75 \
+            --junitxml=pytest.xml 2>&1 | tee pytest.log
+
+      - name: CLI smoke (real package)
+        run: |
+          uv run python -m fixture_forge demo | tee demo.log
+          uv run python -m fixture_forge doctor | tee doctor.log
+
+      - name: Test and coverage summary
         if: always()
         run: |
           python - <<'PY'
@@ -29,20 +64,37 @@ jobs:
           passed = tests - failures - errors - skipped
           line = f'collected={tests} passed={passed} failed={failures} errors={errors} skipped={skipped}'
           print(line)
+          coverage = 'missing'
+          try:
+              croot = ET.parse('coverage.xml').getroot()
+              coverage = f"{float(croot.get('line-rate', 0)) * 100:.1f}% line / {float(croot.get('branch-rate', 0)) * 100:.1f}% branch"
+          except Exception:
+              pass
           with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as out:
-              out.write(f'### fixture-forge pytest\n\ncommit `{os.environ["GITHUB_SHA"]}`\n\n`{line}`\n\n')
-              out.write('```xml\n')
+              out.write('### fixture-forge pytest\n\n')
+              out.write(f"commit `{os.environ['GITHUB_SHA']}`\n\n")
+              out.write(f"`{line}`\n\n")
+              out.write(f"coverage: `{coverage}`\n\n")
+              out.write('<details><summary>pytest.xml</summary>\n\n```xml\n')
               out.write(open('pytest.xml', encoding='utf-8').read())
-              out.write('\n```\n')
+              out.write('\n```\n</details>\n')
           PY
-      - name: JUnit log
+
+      - name: Publish logs
         if: always()
-        run: cat pytest.xml
+        run: |
+          cat pytest.xml
+          tail -30 pytest.log || true
+          cat demo.log || true
+          cat doctor.log || true
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: pytest-report
+          name: fixture-forge-test-evidence
           path: |
             pytest.xml
             pytest.log
-      - run: uv run alembic upgrade head
+            coverage.xml
+            demo.log
+            doctor.log

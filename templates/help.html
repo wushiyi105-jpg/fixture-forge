@@ -1,13 +1,28 @@
 {% extends "base.html" %}
 {% block title %}帮助 · {{ p.name }}{% endblock %}
 {% block body %}
-<main class="shell narrow">
-  <section class="hero small"><span class="rule">帮助</span><h1>怎么开始，失败了怎么找回</h1></section>
-  <section class="pad prose">
-    <h3>三步</h3><ol><li>在工作台点「填入样例」，先看一遍结果。</li><li>换成自己的真实单据；错误会指出哪一列、哪一行。</li><li>打开记录页导出 CSV 或 Markdown，带走差异单。</li></ol>
-    <h3>数据在哪</h3><p>默认在 <code>data/{{ p.repo }}.db</code>；可用环境变量改路径。导出的文件由记录页生成，不额外复制隐私字段。</p>
-    <h3>模型没接入</h3><p>AI 助手会退回本地规则建议；所有结果都能在手工表单里改完再保存。模型 Key 由使用者自己配置。</p>
-    <h3>支持</h3><p>在 GitHub 仓开 Issue，附上记录 ID 和复现输入；不要贴 Key 或隐私原文。</p>
-  </section>
-</main>
+<section class="pagehead">
+  <div><p class="eyebrow">HELP / 怎么开始，失败怎么找回</p><h1>先把样例跑一遍，再换成你的字段。</h1><p class="lede">这里没有隐藏的 AI 兜底；每个错误都应该是可定位、可修正的。</p></div>
+  <a class="btn btn-primary" href="/app">打开工作台</a>
+</section>
+<div class="help-grid">
+  <article class="panel prose">
+    <h2>三步开始</h2>
+    <ol><li>工作台点「填入样例」，再点「只预检」，先看正常、边界和故意无效各去了哪里。</li><li>换成自己的字段规格，逐条写场景；点「保存并生成」会留下模板 revision 和一条运行。</li><li>在运行详情下载 `fixture.csv`、`expectations.csv`、`manifest.json` 和完整 ZIP，把包哈希贴进验收单。</li></ol>
+    <h2>字段格式</h2>
+    <p>CSV 表头：<code>field,type,nullable,unique,min,max,enum,label</code>。类型支持 <code>id / text / name / email / date / decimal / int / bool / enum</code>。JSON 数组也接受同样字段。</p>
+    <h2>场景格式</h2>
+    <p>每行：<code>field|kind|label|expected_code</code>。kind 支持可空留空、必填留空、重复唯一值、非法日期、上下限、非法邮箱、超长文本和极值边界。expected_code 留空表示该行应通过。</p>
+  </article>
+  <article class="panel prose">
+    <h2>失败怎么找回</h2>
+    <p>字段解析失败会回到表单并指出列名/行；场景与字段不匹配会指出第几行；预检不通过时不会写数据库，也不会生成“通过”的包。</p>
+    <h2>数据在哪</h2>
+    <p>默认 <code>data/fixture-forge.db</code> 保存模板和运行；<code>data/settings.json</code> 保存本机设置；Key 以 Fernet 密文保存在同目录。导出文件从运行详情重新生成。</p>
+    <h2>AI 边界</h2>
+    <p>助手只提候选字段，保存仍走原表单校验；未配置、超时、鉴权失败或 JSON 错误都会保留原文。模型 Key 由使用者自己配置，CI 不请求第三方模型。</p>
+    <h2>支持</h2>
+    <p>在 GitHub 仓开 Issue，附运行 ID、种子和复现输入；不要贴 Key 或隐私原文。</p>
+  </article>
+</div>
 {% endblock %}

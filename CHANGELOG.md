@@ -1,13 +1,29 @@
 # 变更记录
 
+## 0.1.2 · 2026-12-01（工作副本完成，远端发布待执行）
+
+- 领域层重做为字段合同 + 场景合同：CSV/JSON 字段解析、9 种字段类型、min/max/enum/unique/nullable 校验、9 种边界场景。
+- 生成器改为固定种子确定性生成：正常 `N-xx`、边界/无效 `B-xx`，每行带 `expected_code` / `actual_codes` / `row_status`。
+- 生成后强制核对：正常/边界必须零错误；故意无效必须只出现声明错误码，否则整包失败。
+- 六件套真实产物：`fixture.csv`、`fixture.json`、`expectations.csv`、`manifest.json`、`SHA256SUMS.txt`、`fixture-pack.zip`；ZIP 固定时间戳，同内容同字节。
+- Web 重做为完整工作台：落地页、`/app` 双栏编辑/预检、模板库、运行历史、运行详情、六类下载、旧记录 307 兼容。
+- 新增 409 revision 冲突页、404 页；冲突不写库，并保留刚提交内容。
+- SQLite 新表 `fixture_schemas` / `fixture_scenarios` / `fixture_runs`；Alembic `0002_fixture_workbench.py` 支持空库 `0001 -> 0002`。
+- CLI 增加 `web` / `demo` / `seed` / `doctor`；`demo` 输出预检表、包哈希和真实包。
+- 测试从旧 `reconcile` 用例切换到 `test_schema` / `test_generate` / `test_service` / `test_web` / `test_ai` / `test_cli`；当前 29 passed。
+- 新增 `examples/order-sample/` 真实六件套、11 张 Playwright 截图、`docs/PAGES.md` / `docs/UI-EVIDENCE.md` / `docs/RELEASE_NOTES.md`。
+- CI 工作流准备迁移、pytest + coverage、JUnit；新增 `Dockerfile` 与 GHCR release 工作流。
+- 删除旧 `tests/test_domain.py`（仍指向已移除的 `reconcile.run`）。
+- 本地 commit 已创建；未完成 push / tag / GitHub Release / GHCR 实际发布；当前云主机没有 GitHub 凭据，也没有远端 CI 结果。
+
 ## 0.1.1 · 2026-11-29
 
 - 新增独立模型设置页 `/app/settings/ai`：OpenAI 兼容 Base URL、模型名、Key；Key 以 Fernet 密文本机保存，页面只显示末四位。
 - 保存配置不请求模型；测试连接才发一次最小请求，失败码进页面。
-- AI 助手改为真实模型适配器：只提出字段候选，每条标“待确认”；无模型/超时/JSON 错误保留原文，不再用本地规则假装 AI。
-- 工作台顶部显示最近处理摘要，并加入“让 AI 帮我填”入口。
+- AI 助手改为真实模型适配器：只提出字段候选，每条标「待确认」；无模型/超时/JSON 错误保留原文，不再用本地规则假装 AI。
+- 工作台顶部显示最近处理摘要，并加入「让 AI 帮我填」入口。
 - CI 使用 `set -o pipefail`，pytest 失败码不被 `tee` 吞掉；同提交 JUnit 写入 job summary 和公开日志。
-- 边界：真实模型连接与真实用户试用仍需你用自己的 Key/真实任务验证；不以开发者 Key 代验。
+- 边界：真实模型连接与真实用户试用仍需用户用自己的 Key/真实任务验证；不以开发者 Key 代验。
 
 ## 0.1.0 · 2026-11-28
 

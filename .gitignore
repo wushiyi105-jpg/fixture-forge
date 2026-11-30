@@ -6,7 +6,15 @@ __pycache__/
 .mypy_cache/
 data/*.db
 data/settings.json
+data/.settings.key
+data/*.key
 *.egg-info/
 dist/
 build/
 screenshots/
+.coverage
+coverage.xml
+pytest.xml
+pytest.log
+demo.log
+doctor.log

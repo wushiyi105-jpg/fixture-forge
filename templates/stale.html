@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}模板已被更新 · {{ p.name }}{% endblock %}
+{% block body %}
+<section class="state-page">
+  <p class="eyebrow">409 / REVISION CONFLICT</p>
+  <h1>这个模板已经被更新。</h1>
+  <p class="lede">你基于 revision {{ submitted_revision if submitted_revision is not none else '未知' }} 提交，但当前已经是 revision {{ current_revision }}。为了避免覆盖别人保存的字段和场景，这次没有写入任何数据。</p>
+  <div class="state-actions">
+    <a class="btn btn-primary" href="/app?schema={{ schema.id if schema else '' }}">打开当前模板</a>
+    <a class="btn btn-quiet" href="/app?new=1">另存为新模板</a>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><div><span class="eyebrow">NO WRITE</span><h2>哪些没有发生</h2></div></div>
+    <ul class="checklist"><li>没有覆盖已保存的字段规格。</li><li>没有替换边界场景。</li><li>没有新增运行记录。</li></ul>
+    <p class="muted">如果你的表单还想保留，先复制内容，再打开当前模板合并。</p>
+  </div>
+  <details class="panel preserve">
+    <summary>展开刚才提交的内容</summary>
+    <div class="preserve-body">
+      <p><b>模板名：</b>{{ values.schema_name }}</p>
+      <p><b>种子 / 行数：</b>{{ values.seed }} / {{ values.count }}</p>
+      <pre>{{ values.schema_text }}</pre>
+      <pre>{{ values.scenario_text }}</pre>
+    </div>
+  </details>
+</section>
+{% endblock %}

@@ -1,27 +1,36 @@
 # UI 证据
 
-本仓 8 张真实浏览器截图，均由 Playwright 驱动 Chrome、按 CSS 视口尺寸截取。
+以下 11 张静态截图 + 1 个关键帧 GIF 由 Playwright 驱动 Chromium，在本机 `uv run python -m fixture_forge web --port 8002` 实跑后截取。截图来自当前工作副本，不是效果图，也不是 v0.1.1 旧图。
 
-| 文件 | 视口 | 页面 |
-| --- | --- | --- |
-| `assets/shots/fixture-forge-landing-1280.png` | 1280×900 | 落地页 |
-| `assets/shots/fixture-forge-workbench-1280.png` | 1280×900 | 工作台 |
-| `assets/shots/fixture-forge-workbench-768.png` | 768×900 | 工作台 |
-| `assets/shots/fixture-forge-workbench-390.png` | 390×900 | 工作台 |
-| `assets/shots/fixture-forge-workbench-360.png` | 360×900 | 工作台 |
-| `assets/shots/fixture-forge-result-1280.png` | 1280×900 | 结果详情 |
-| `assets/shots/fixture-forge-result-390.png` | 390×900 | 结果详情 |
-| `assets/shots/fixture-forge-settings-390.png` | 390×900 | 设置 |
+| 文件 | 视口 | 页面 | 说明 |
+| --- | --- | --- | --- |
+| `assets/shots/landing-desktop.png` | 1440×1000（full page 2165） | 落地页 `/` | 真实 14 行样例、预检表、最近模板 |
+| `assets/shots/workbench-desktop.png` | 1440×1000（full page 1614） | 工作台 `/app` | 填入样例后的字段合同、场景、预检 |
+| `assets/shots/run-detail-desktop.png` | 1440×1000（full page 2909） | 运行详情 | 六件套、预检、生成预览、字段快照 |
+| `assets/shots/landing-mobile.png` | 390×844（DPR 2） | 落地页 | 手机首屏；正文无横向溢出 |
+| `assets/shots/run-detail-mobile.png` | 390×844（DPR 2） | 运行详情 | 指标、哈希换行、下载入口 |
+| `assets/shots/workbench-mobile.png` | 390×844（DPR 2） | 工作台 | 单列表单与当前模板 |
+| `assets/shots/schemas-desktop.png` | 1440×1000 | 模板库 `/app/schemas` | 模板与 revision |
+| `assets/shots/assistant-desktop.png` | 1440×1000 | AI 助手 `/app/assistant` | 模型未配置时的原文/候选边界 |
+| `assets/shots/settings-desktop.png` | 1440×1000 | 设置 `/app/settings` | 本机身份、数据位置、模型入口 |
+| `assets/shots/stale-409.png` | 1440×1000 | 409 冲突页 | 实际 POST `/app/run` 返回 409 后截取 |
+| `assets/shots/not-found-404.png` | 1440×1000 | 404 页 | 实际访问不存在的运行 ID 后截取 |
+| `assets/demo.gif` | 960×600，5 帧 | 主流程关键帧 | 落地页 → 工作台 → 运行详情；真实页面截图拼接，不是连续录屏 |
 
 ## 已核对的交互
 
-- 工作台点「填入样例」后提交，落结果页；同一份结果供页面与 CSV / Markdown 导出。
-- 结果页保留输入回看、异常清单和导出按钮。
-- 设置页显示身份、默认单位与模型 Key 掩码；保存路径为 `data/settings.json`。
-- 360 / 390 下主按钮 48px 高，表格可横滑，正文不横向溢出。
+- 工作台「填入样例」→「保存并生成」：落运行详情，生成 14 行（8 正常 / 2 边界 / 4 故意无效）。
+- 运行详情六类下载：`fixture.csv`、`fixture.json`、`expectations.csv`、`manifest.json`、`SHA256SUMS.txt`、`fixture-pack.zip` 均返回 200；测试 `test_web.py` 覆盖。
+- `POST /app/preview` 只预检，不写数据库；`POST /app/run` 才保存模板并写运行。
+- 409：用旧 `base_revision` 提交，页面明确「没有写入任何数据」；`test_web.py` 覆盖状态码与文案。
+- 404：不存在的运行 ID 返回 404 页面，不抛堆栈。
+- 390px 视口：`document.documentElement.scrollWidth == 390`，落地页、工作台、运行详情、模板库、历史、设置、帮助均无页面级横向溢出；表格在 `.tablewrap` 内横滑。
+- GIF 是 5 张真实页面关键帧，不是连续录屏；不能当作交互流畅度或动画验收。
+- 截图中的样例包哈希 `133f7fcf2e166f4f83eff6899e5be35f02c6aa00de7ef8f0ef617c97c26da458` 与 `examples/order-sample` 的 ZIP 一致。
 
-## 未覆盖
+## 当前证据边界
 
-- 真实用户试用、真实模型连接、弱网和手机键盘展开仍需实测。
-> **v0.1.1 证据边界**：本文件中的截图来自 v0.1.0 主布局，仅用于产品结构参考；v0.1.1 新增的模型设置页与 AI 助手页尚未重截。不要把旧截图当作 v0.1.1 的 UI 验收证据。真实模型连接和真实用户试用均未进行。
-
+- 截图是当前云主机工作副本的本地实跑，不是 GitHub Actions 的产物；远端 CI 尚未运行（当前环境没有 GitHub 凭据）。
+- 未做真实用户试用、真实手机键盘、弱网、Safari/Firefox 兼容测试。
+- AI 助手只验证了未配置/失败保留原文的边界，没有用真实第三方 Key 做成功连接验收。
+- 旧 v0.1.1 截图已从 `assets/shots/` 移除，避免被误当作 v0.1.2 证据；历史版本仍可从 git 历史查看。

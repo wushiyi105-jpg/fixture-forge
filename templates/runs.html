@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}运行历史 · {{ p.name }}{% endblock %}
+{% block body %}
+<section class="pagehead">
+  <div><p class="eyebrow">RUNS / 每一次都留有哈希</p><h1>回去看那一包，为什么通过。</h1><p class="lede">每次保存都有一条运行；下载内容和页面预检来自同一个结果对象。</p></div>
+  <a class="btn btn-quiet" href="/app">回到工作台</a>
+</section>
+<div class="panel table-panel">
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>运行</th><th>模板</th><th>正常 / 边界 / 无效</th><th>种子</th><th>创建时间</th><th>状态</th></tr></thead>
+      <tbody>
+      {% for r in runs %}
+        <tr>
+          <td><a class="mono link" href="/app/runs/{{ r.id }}">{{ r.id }}</a><br><small class="muted">{{ r.summary[:56] }}</small></td>
+          <td>{{ r.schema_id }}<br><small class="muted">rev {{ r.schema_version }}</small></td>
+          <td>{{ r.counts.get('normal', 0) }} / {{ r.counts.get('boundary', 0) }} / {{ r.counts.get('invalid', 0) }}</td>
+          <td class="mono">{{ r.seed }}</td>
+          <td>{{ r.created_at[:16].replace('T',' ') }}</td>
+          <td><span class="status ok">{{ r.status }}</span></td>
+        </tr>
+      {% else %}
+        <tr><td colspan="6"><div class="empty">还没有运行。先在工作台生成一包。</div></td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

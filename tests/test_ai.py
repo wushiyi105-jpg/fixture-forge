@@ -1,3 +1,5 @@
+import re
+
 from fastapi.testclient import TestClient
 
 from fixture_forge.iface import web
@@ -39,7 +41,11 @@ def test_settings_save_encrypts_key_without_calling_model(tmp_path, monkeypatch)
 
     monkeypatch.setattr(web, "build_model_client", should_not_call)
     client = TestClient(web.app)
-    response = client.post("/app/settings/ai", follow_redirects=False, data={"base_url": "https://example.com/v1", "model": "fake-model", "api_key": "sk-test-1234"})
+    response = client.post(
+        "/app/settings/ai",
+        follow_redirects=False,
+        data={"base_url": "https://example.com/v1", "model": "fake-model", "api_key": "sk-test-1234"},
+    )
     assert response.status_code == 303
     raw = (tmp_path / "settings.json").read_text("utf-8")
     assert "sk-test-1234" not in raw
@@ -81,10 +87,10 @@ def test_draft_applies_to_form_and_can_be_saved(tmp_path, monkeypatch):
     response = client.post("/app/assistant", data={"text": "样例原文"})
     assert response.status_code == 200
     assert "待确认" in response.text
-    match = __import__("re").search(r"/app\?draft=([0-9a-f]+)", response.text)
+    match = re.search(r"/app\?draft=([0-9a-f]+)", response.text)
     assert match, response.text
     filled = client.get(f"/app?draft={match.group(1)}")
     assert filled.status_code == 200
-    assert str(PRODUCT["sample"][PRODUCT["fields"][0]["name"]]) in filled.text
+    assert "订单验收样本" in filled.text
     saved = client.post("/app/run", data=PRODUCT["sample"], follow_redirects=False)
     assert saved.status_code == 303

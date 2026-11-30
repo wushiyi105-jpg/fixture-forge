@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}运行 {{ run.id }} · {{ p.name }}{% endblock %}
+{% block body %}
+<section class="detail-head">
+  <div>
+    <a class="backlink" href="/app?schema={{ run.schema_id }}">← 回到工作台</a>
+    <p class="eyebrow">RUN / {{ run.id }}</p>
+    <h1>{% if result.schema_name %}{{ result.schema_name }}{% elif schema %}{{ schema.name }}{% else %}样本包{% endif %}</h1>
+    <p class="lede">{{ run.summary }}</p>
+  </div>
+  <div class="detail-meta">
+    <div><span>模板 revision</span><b>{{ run.schema_version }}</b></div>
+    <div><span>生成于</span><b>{{ run.created_at[:16].replace('T',' ') }}</b></div>
+    <div><span>状态</span><b class="status ok">{{ run.status }}</b></div>
+  </div>
+</section>
+
+<div class="metric-board">
+  {% for m in result.metrics %}<div class="metric big"><b>{{ m.value }}</b><span>{{ m.label }}</span></div>{% endfor %}
+</div>
+
+<section class="panel">
+  <div class="panel-head"><div><span class="eyebrow">PACK / 六件套</span><h2>下载与复核</h2></div><span class="mono">sha256 {{ result.pack_sha256 }}</span></div>
+  <div class="download-grid">
+    {% for f in result.file_meta %}
+    <a class="download-card" href="{% if f.name == 'fixture.csv' %}/app/runs/{{ run.id }}.csv{% elif f.name == 'fixture.json' %}/app/runs/{{ run.id }}.json{% elif f.name == 'expectations.csv' %}/app/runs/{{ run.id }}/expectations.csv{% elif f.name == 'manifest.json' %}/app/runs/{{ run.id }}/manifest.json{% elif f.name == 'SHA256SUMS.txt' %}/app/runs/{{ run.id }}/checksums.txt{% else %}/app/runs/{{ run.id }}/pack.zip{% endif %}">
+      <span class="file-ext">{{ f.name.split('.')[-1]|upper }}</span>
+      <span><b>{{ f.label }}</b><small>{{ f.name }} · {{ f.bytes }} B</small></span>
+      <span class="download-arrow" aria-hidden="true">↓</span>
+    </a>
+    {% endfor %}
+  </div>
+  <div class="hashbox"><span>包哈希（可贴进 PR / 验收单）</span><code>{{ result.pack_sha256 }}</code></div>
+</section>
+
+<div class="two-col">
+  <section class="panel">
+    <div class="panel-head"><div><span class="eyebrow">PREFLIGHT</span><h2>预检结果</h2></div><span class="mono">{{ result.stats.total }} 行</span></div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr>{% for c in result.sections[0].columns %}<th>{{ c }}</th>{% endfor %}</tr></thead>
+        <tbody>{% for row in result.sections[0].rows %}<tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+      </table>
+    </div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><div><span class="eyebrow">GOAL</span><h2>这次验证什么</h2></div></div>
+    <p class="goal-text">{{ run.test_goal or '未填写测试目标。' }}</p>
+    <div class="stat-lines">
+      <div><span>种子</span><b>{{ run.seed }}</b></div>
+      <div><span>正常 / 边界 / 无效</span><b>{{ result.counts.normal }} / {{ result.counts.boundary }} / {{ result.counts.invalid }}</b></div>
+      <div><span>场景数</span><b>{{ run.scenario_count }}</b></div>
+    </div>
+    <a class="btn btn-quiet full" href="/app?schema={{ run.schema_id }}">用这个模板再跑一次</a>
+  </section>
+</div>
+
+<section class="panel">
+  <div class="panel-head"><div><span class="eyebrow">PREVIEW</span><h2>生成预览</h2></div><span class="mono">前 12 行</span></div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr>{% for c in result.sections[1].columns %}<th>{{ c }}</th>{% endfor %}</tr></thead>
+      <tbody>{% for row in result.sections[1].rows %}<tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+    </table>
+  </div>
+</section>
+
+<div class="two-col">
+  <section class="panel">
+    <div class="panel-head"><div><span class="eyebrow">SCHEMA</span><h2>字段快照</h2></div></div>
+    <div class="tablewrap">
+      <table class="compact"><thead><tr><th>字段</th><th>类型</th><th>规则</th></tr></thead><tbody>
+        {% for f in result.schema %}<tr><td><b>{{ f.name }}</b></td><td>{{ type_labels.get(f.type, f.type) }}</td><td>{% if f.nullable %}可空{% else %}必填{% endif %}{% if f.unique %} · 唯一{% endif %}{% if f.min is not none %} · ≥{{ f.min }}{% endif %}{% if f.max is not none %} · ≤{{ f.max }}{% endif %}{% if f.enum %} · {{ f.enum|join(' / ') }}{% endif %}</td></tr>{% endfor %}
+      </tbody></table>
+    </div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><div><span class="eyebrow">SCENARIOS</span><h2>场景说明</h2></div></div>
+    <div class="scenario-list detail">
+      {% for s in result.scenarios %}<div class="scenario-pill"><span class="mono">{{ s.field }}</span><span>{{ s.label }}</span><em>{{ s.expected_code or '应通过' }}</em></div>{% else %}<div class="empty">没有额外场景。</div>{% endfor %}
+    </div>
+    <div class="hashbox small"><span>manifest 内记录文件哈希；包内不自我引用包哈希。</span></div>
+  </section>
+</div>
+{% endblock %}

@@ -6,8 +6,8 @@
 
 - 项目：Faker
 - 查阅时间：2026-11-28；只阅读功能说明、目录结构和与「样本工坊」相关的公开文档，不复制源码。
-- 借鉴：任务对象分开、状态可追溯、结果能回到原始记录。
-- 本仓实现：用自有 `domain/` 规则重写，字段、页面、配色和导出均独立。
+- 借鉴：任务对象分开、状态可追溯、结果能回到原始记录；仅借鉴任务结构，不把 Faker 作为运行时依赖。
+- 本仓实现：字段/场景/生成规则全部在自有 `domain/` 中实现，中文姓名使用内置固定名单，页面、配色和导出均独立。
 
 ## 2. FastAPI 官方全栈项目 · 工程结构
 
@@ -19,4 +19,4 @@
 
 ## 依赖许可
 
-FastAPI（MIT）、Uvicorn（BSD-3-Clause）、Jinja2（BSD-3-Clause）、SQLAlchemy（MIT）、Alembic（MIT）、Pydantic（MIT）、Typer（MIT）。无第三方图片、字体或数据集，界面使用系统字体。
+FastAPI（MIT）、Uvicorn（BSD-3-Clause）、Jinja2（BSD-3-Clause）、SQLAlchemy（MIT）、Alembic（MIT）、Pydantic（MIT）、Typer（MIT）、httpx（BSD-3-Clause）、cryptography（Apache-2.0 / BSD-3-Clause）。无第三方图片、字体或数据集，界面使用系统字体；截图中的中文由本机系统字体渲染。

@@ -1,0 +1,8 @@
+{
+  "schema_name": "订单验收样本",
+  "schema_text": "field,type,nullable,unique,min,max,enum,label\norder_id,id,no,yes,,,,订单号\ncustomer,name,no,no,,,,客户\nemail,email,yes,no,,,,邮箱\namount,decimal,no,no,0.01,999999.99,,金额\nordered_on,date,no,no,,,,下单日期\nstatus,enum,no,no,,,new|paid|refunded,状态\nnote,text,yes,no,,,,备注",
+  "scenario_text": "email|nullable_empty|邮箱可空\norder_id|duplicate_value|重复订单号|unique\nordered_on|invalid_date|不存在的日期|date\namount|extreme_value|上限金额\namount|over_max|超过上限|max\ncustomer|required_empty|必填客户为空|required",
+  "seed": "20261201",
+  "count": "8",
+  "test_goal": "验证金额上限、重复订单号和非法日期会被期望捕获。"
+}

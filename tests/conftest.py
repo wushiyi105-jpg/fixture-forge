@@ -2,4 +2,6 @@ import os
 import tempfile
 from pathlib import Path
 
-os.environ.setdefault("FIXTURE_FORGE_DB", str(Path(tempfile.mkdtemp()) / "test.db"))
+_TMP = Path(tempfile.mkdtemp(prefix="fixture-forge-tests-"))
+os.environ["FIXTURE_FORGE_DB"] = str(_TMP / "test.db")
+os.environ["FIXTURE_FORGE_SETTINGS"] = str(_TMP / "settings.json")

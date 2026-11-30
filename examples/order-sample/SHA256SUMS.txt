@@ -1,0 +1,3 @@
+b71981cc49c05f7e4b2ecd8371f5bd978b195b1d344a7b5e73ae005ffcca01eb  fixture.csv
+8fd084a2db08ec8748788b60f6810920a1bb5d28e9920b5a0a4bdfe67f151d4d  fixture.json
+a54af3dd65c6d38cb866770675633acfdbdb00bc9dbcbc6000ac1c54ce52451a  expectations.csv

@@ -1,0 +1,402 @@
+{
+  "contract": "fixture-forge.v1",
+  "schema_name": "订单验收样本",
+  "seed": 20261201,
+  "counts": {
+    "normal": 8,
+    "boundary": 2,
+    "invalid": 4,
+    "total": 14
+  },
+  "schema": [
+    {
+      "name": "order_id",
+      "type": "id",
+      "nullable": false,
+      "unique": true,
+      "min": null,
+      "max": null,
+      "enum": [],
+      "label": "订单号"
+    },
+    {
+      "name": "customer",
+      "type": "name",
+      "nullable": false,
+      "unique": false,
+      "min": null,
+      "max": null,
+      "enum": [],
+      "label": "客户"
+    },
+    {
+      "name": "email",
+      "type": "email",
+      "nullable": true,
+      "unique": false,
+      "min": null,
+      "max": null,
+      "enum": [],
+      "label": "邮箱"
+    },
+    {
+      "name": "amount",
+      "type": "decimal",
+      "nullable": false,
+      "unique": false,
+      "min": "0.01",
+      "max": "999999.99",
+      "enum": [],
+      "label": "金额"
+    },
+    {
+      "name": "ordered_on",
+      "type": "date",
+      "nullable": false,
+      "unique": false,
+      "min": null,
+      "max": null,
+      "enum": [],
+      "label": "下单日期"
+    },
+    {
+      "name": "status",
+      "type": "enum",
+      "nullable": false,
+      "unique": false,
+      "min": null,
+      "max": null,
+      "enum": [
+        "new",
+        "paid",
+        "refunded"
+      ],
+      "label": "状态"
+    },
+    {
+      "name": "note",
+      "type": "text",
+      "nullable": true,
+      "unique": false,
+      "min": null,
+      "max": null,
+      "enum": [],
+      "label": "备注"
+    }
+  ],
+  "scenarios": [
+    {
+      "field": "email",
+      "kind": "nullable_empty",
+      "label": "邮箱可空",
+      "expected_code": ""
+    },
+    {
+      "field": "order_id",
+      "kind": "duplicate_value",
+      "label": "重复订单号",
+      "expected_code": "unique"
+    },
+    {
+      "field": "ordered_on",
+      "kind": "invalid_date",
+      "label": "不存在的日期",
+      "expected_code": "date"
+    },
+    {
+      "field": "amount",
+      "kind": "extreme_value",
+      "label": "上限金额",
+      "expected_code": ""
+    },
+    {
+      "field": "amount",
+      "kind": "over_max",
+      "label": "超过上限",
+      "expected_code": "max"
+    },
+    {
+      "field": "customer",
+      "kind": "required_empty",
+      "label": "必填客户为空",
+      "expected_code": "required"
+    }
+  ],
+  "test_goal": "验证金额上限、重复订单号和非法日期会被期望捕获。",
+  "rows": [
+    {
+      "row_no": 1,
+      "row_id": "N-01",
+      "case_type": "normal",
+      "scenario": "",
+      "field": "",
+      "expected_code": "",
+      "actual_codes": [],
+      "row_status": "pass",
+      "values": {
+        "order_id": "OI-201-001",
+        "customer": "陈晨",
+        "email": "fixture261201001@example.com",
+        "amount": "967201.22",
+        "ordered_on": "2026-03-10",
+        "status": "new",
+        "note": "备注 示例 01"
+      }
+    },
+    {
+      "row_no": 2,
+      "row_id": "N-02",
+      "case_type": "normal",
+      "scenario": "",
+      "field": "",
+      "expected_code": "",
+      "actual_codes": [],
+      "row_status": "pass",
+      "values": {
+        "order_id": "OI-201-002",
+        "customer": "朱婷",
+        "email": "fixture261201002@example.com",
+        "amount": "993464.65",
+        "ordered_on": "2026-03-27",
+        "status": "paid",
+        "note": ""
+      }
+    },
+    {
+      "row_no": 3,
+      "row_id": "N-03",
+      "case_type": "normal",
+      "scenario": "",
+      "field": "",
+      "expected_code": "",
+      "actual_codes": [],
+      "row_status": "pass",
+      "values": {
+        "order_id": "OI-201-003",
+        "customer": "齐凯",
+        "email": "fixture261201003@example.com",
+        "amount": "229580.36",
+        "ordered_on": "2026-04-13",
+        "status": "refunded",
+        "note": "备注 示例 03"
+      }
+    },
+    {
+      "row_no": 4,
+      "row_id": "N-04",
+      "case_type": "normal",
+      "scenario": "",
+      "field": "",
+      "expected_code": "",
+      "actual_codes": [],
+      "row_status": "pass",
+      "values": {
+        "order_id": "OI-201-004",
+        "customer": "王倩",
+        "email": "fixture261201004@example.com",
+        "amount": "827666.06",
+        "ordered_on": "2026-04-30",
+        "status": "new",
+        "note": "备注 示例 04"
+      }
+    },
+    {
+      "row_no": 5,
+      "row_id": "N-05",
+      "case_type": "normal",
+      "scenario": "",
+      "field": "",
+      "expected_code": "",
+      "actual_codes": [],
+      "row_status": "pass",
+      "values": {
+        "order_id": "OI-201-005",
+        "customer": "胡波",
+        "email": "fixture261201005@example.com",
+        "amount": "96706.41",
+        "ordered_on": "2026-05-17",
+        "status": "paid",
+        "note": "备注 示例 05"
+      }
+    },
+    {
+      "row_no": 6,
+      "row_id": "N-06",
+      "case_type": "normal",
+      "scenario": "",
+      "field": "",
+      "expected_code": "",
+      "actual_codes": [],
+      "row_status": "pass",
+      "values": {
+        "order_id": "OI-201-006",
+        "customer": "李明",
+        "email": "fixture261201006@example.com",
+        "amount": "605533.19",
+        "ordered_on": "2026-06-03",
+        "status": "refunded",
+        "note": "备注 示例 06"
+      }
+    },
+    {
+      "row_no": 7,
+      "row_id": "N-07",
+      "case_type": "normal",
+      "scenario": "",
+      "field": "",
+      "expected_code": "",
+      "actual_codes": [],
+      "row_status": "pass",
+      "values": {
+        "order_id": "OI-201-007",
+        "customer": "赵磊",
+        "email": "fixture261201007@example.com",
+        "amount": "552877.47",
+        "ordered_on": "2026-06-20",
+        "status": "new",
+        "note": "备注 示例 07"
+      }
+    },
+    {
+      "row_no": 8,
+      "row_id": "N-08",
+      "case_type": "normal",
+      "scenario": "",
+      "field": "",
+      "expected_code": "",
+      "actual_codes": [],
+      "row_status": "pass",
+      "values": {
+        "order_id": "OI-201-008",
+        "customer": "郭静",
+        "email": "fixture261201008@example.com",
+        "amount": "921239.34",
+        "ordered_on": "2026-07-07",
+        "status": "paid",
+        "note": "备注 示例 08"
+      }
+    },
+    {
+      "row_no": 9,
+      "row_id": "B-01",
+      "case_type": "boundary",
+      "scenario": "邮箱可空",
+      "field": "email",
+      "expected_code": "",
+      "actual_codes": [],
+      "row_status": "pass",
+      "values": {
+        "order_id": "OI-201-101",
+        "customer": "陈晨",
+        "email": "",
+        "amount": "967201.22",
+        "ordered_on": "2026-03-10",
+        "status": "new",
+        "note": "备注 示例 01"
+      }
+    },
+    {
+      "row_no": 10,
+      "row_id": "B-02",
+      "case_type": "invalid",
+      "scenario": "重复订单号",
+      "field": "order_id",
+      "expected_code": "unique",
+      "actual_codes": [
+        "unique"
+      ],
+      "row_status": "expected_error",
+      "values": {
+        "order_id": "OI-201-001",
+        "customer": "陈晨",
+        "email": "fixture261201001@example.com",
+        "amount": "967201.22",
+        "ordered_on": "2026-03-10",
+        "status": "new",
+        "note": "备注 示例 01"
+      }
+    },
+    {
+      "row_no": 11,
+      "row_id": "B-03",
+      "case_type": "invalid",
+      "scenario": "不存在的日期",
+      "field": "ordered_on",
+      "expected_code": "date",
+      "actual_codes": [
+        "date"
+      ],
+      "row_status": "expected_error",
+      "values": {
+        "order_id": "OI-201-103",
+        "customer": "陈晨",
+        "email": "fixture261201001@example.com",
+        "amount": "967201.22",
+        "ordered_on": "2026-02-30",
+        "status": "new",
+        "note": "备注 示例 01"
+      }
+    },
+    {
+      "row_no": 12,
+      "row_id": "B-04",
+      "case_type": "boundary",
+      "scenario": "上限金额",
+      "field": "amount",
+      "expected_code": "",
+      "actual_codes": [],
+      "row_status": "pass",
+      "values": {
+        "order_id": "OI-201-104",
+        "customer": "陈晨",
+        "email": "fixture261201001@example.com",
+        "amount": "999999.99",
+        "ordered_on": "2026-03-10",
+        "status": "new",
+        "note": "备注 示例 01"
+      }
+    },
+    {
+      "row_no": 13,
+      "row_id": "B-05",
+      "case_type": "invalid",
+      "scenario": "超过上限",
+      "field": "amount",
+      "expected_code": "max",
+      "actual_codes": [
+        "max"
+      ],
+      "row_status": "expected_error",
+      "values": {
+        "order_id": "OI-201-105",
+        "customer": "陈晨",
+        "email": "fixture261201001@example.com",
+        "amount": "1000000.99",
+        "ordered_on": "2026-03-10",
+        "status": "new",
+        "note": "备注 示例 01"
+      }
+    },
+    {
+      "row_no": 14,
+      "row_id": "B-06",
+      "case_type": "invalid",
+      "scenario": "必填客户为空",
+      "field": "customer",
+      "expected_code": "required",
+      "actual_codes": [
+        "required"
+      ],
+      "row_status": "expected_error",
+      "values": {
+        "order_id": "OI-201-106",
+        "customer": "",
+        "email": "fixture261201001@example.com",
+        "amount": "967201.22",
+        "ordered_on": "2026-03-10",
+        "status": "new",
+        "note": "备注 示例 01"
+      }
+    }
+  ]
+}

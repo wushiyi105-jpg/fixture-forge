@@ -1,23 +1,73 @@
 {% extends "base.html" %}
-{% block title %}{{ p.name }} · {{ p.kicker }}{% endblock %}
+{% block title %}固定种子，交付可复核的失败样本 · {{ p.name }}{% endblock %}
 {% block body %}
-<main class="landing">
-  <section class="hero">
-    <span class="rule">{{ p.kicker }}</span>
-    <h1>{{ p.headline }}</h1>
-    <p class="deck">{{ p.deck }}</p>
-    <div class="steps">{% for step in p.steps %}<span><b>0{{ loop.index }}</b>{{ step }}</span>{% endfor %}</div>
-    <div class="cta-row"><a class="btn" href="/app">{{ p.action }}</a><a class="btn ghost" href="/app">打开工作台</a></div>
-  </section>
-  <section class="proof">
-    <span class="eyebrow">真实样例的结果</span>
-    <h2>{{ sample.title }}</h2>
-    <p>{{ sample.summary }}</p>
-    <div class="metrics">{% for m in sample.metrics %}<div class="metric {{ m.tone }}"><span>{{ m.label }}</span><b>{{ m.value }}</b></div>{% endfor %}</div>
-    {% for section in sample.sections[:1] %}
-      <div class="mini-table"><table><thead><tr>{% for c in section.columns %}<th>{{ c }}</th>{% endfor %}</tr></thead><tbody>{% for row in section.rows %}<tr>{% for v in row %}<td>{{ v }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
-    {% endfor %}
-    <p class="fine">这是本地种子数据的实际输出，不是效果图。</p>
-  </section>
-</main>
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">FIXTURE FORGE / 样本工坊</p>
+    <h1>把失败样本，<em class="nowrap">一起交付。</em></h1>
+    <p class="lede">{{ p.deck }}</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/app">打开工作台 <span aria-hidden="true">→</span></a>
+      <a class="btn btn-quiet" href="#real-sample">看真实样例</a>
+    </div>
+    <ul class="hero-points">
+      <li><b>01</b><span>字段规格就是合同，CSV 和 JSON 都能直接开工。</span></li>
+      <li><b>02</b><span>边界不是注释，每条都带期望错误和实际错误。</span></li>
+      <li><b>03</b><span>同种子同字节，包哈希能贴进 PR、工单或验收单。</span></li>
+    </ul>
+  </div>
+  <aside class="hero-card" aria-label="内置样例的实跑结果">
+    <div class="card-top"><span class="pill">实跑样例</span><span class="mono">seed {{ sample.seed }}</span></div>
+    <h2>{{ sample.schema_name }}</h2>
+    <p class="muted">{{ sample.summary }}</p>
+    <div class="metric-rail">
+      {% for m in sample.metrics[:4] %}
+      <div class="metric"><b>{{ m.value }}</b><span>{{ m.label }}</span></div>
+      {% endfor %}
+    </div>
+    <div class="hashline"><span>pack sha256</span><code>{{ sample.pack_sha256 }}</code></div>
+    <div class="hero-files">
+      {% for f in sample.file_meta if f.name in ('fixture.csv','expectations.csv','fixture-pack.zip') %}
+      {% if runs and runs[0] %}
+      <a href="{% if f.name == 'fixture.csv' %}/app/runs/{{ runs[0].id }}.csv{% elif f.name == 'expectations.csv' %}/app/runs/{{ runs[0].id }}/expectations.csv{% else %}/app/runs/{{ runs[0].id }}/pack.zip{% endif %}">{{ f.label }} <small>{{ f.bytes }} B</small></a>
+      {% endif %}
+      {% endfor %}
+    </div>
+  </aside>
+</section>
+
+<section class="section-head" id="real-sample">
+  <div><p class="eyebrow">REAL RUN / 不是效果图</p><h2>先看一遍预检，再决定要不要相信它。</h2></div>
+  <p class="section-note">下面是同一次生成返回的预检表，不是手写表格。</p>
+</section>
+<div class="panel table-panel">
+  <div class="panel-head"><h3>预检结果</h3><span class="mono">{{ sample.sections[0].rows|length }} 行</span></div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr>{% for c in sample.sections[0].columns %}<th>{{ c }}</th>{% endfor %}</tr></thead>
+      <tbody>{% for row in sample.sections[0].rows %}<tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+    </table>
+  </div>
+</div>
+
+<section class="section-head">
+  <div><p class="eyebrow">WHY THIS / 设计取舍</p><h2>样本不是“随机数据”，是一份可验收的合同。</h2></div>
+</section>
+<div class="feature-grid">
+  <article class="feature"><span class="feature-num">01</span><h3>规格先行</h3><p>字段名、类型、可空、唯一、上下限和枚举先写清楚。生成器不猜业务，只按合同执行。</p></article>
+  <article class="feature"><span class="feature-num">02</span><h3>期望跟着行走</h3><p>每条边界/无效场景都有 expected_code。实际错误不符就整包失败，不允许“看起来像通过”。</p></article>
+  <article class="feature"><span class="feature-num">03</span><h3>包能复核</h3><p>CSV、JSON、期望表、manifest、SHA256SUMS 和 ZIP 一起交付，同内容得到同字节。</p></article>
+</div>
+
+<section class="section-head">
+  <div><p class="eyebrow">RECENT / 最近模板</p><h2>从一张规格继续。</h2></div>
+  <a class="text-link" href="/app/schemas">全部模板 →</a>
+</section>
+<div class="mini-list">
+  {% for s in schemas %}
+  <a class="mini-row" href="/app?schema={{ s.id }}"><span><strong>{{ s.name }}</strong><small>{{ s.description or '未写测试目标' }}</small></span><span class="mono">{{ s.field_count }} 字段 · rev {{ s.revision }}</span></a>
+  {% else %}
+  <div class="empty">还没有模板。打开工作台，用内置样例开始。</div>
+  {% endfor %}
+</div>
 {% endblock %}
