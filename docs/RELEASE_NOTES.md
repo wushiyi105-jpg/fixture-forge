@@ -1,6 +1,6 @@
 # v0.1.3 发布说明
 
-> 状态：**署名与版本元数据补丁**。v0.1.2 tag 与 Release 保持不动；v0.1.3 从新提交重新打包。
+> 状态：**v0.1.3 已发布**。tag `v0.1.3` 指向 `5358b08`；v0.1.2 tag 与 Release 保持不动。
 
 ## 本次变更
 
@@ -12,12 +12,22 @@
 
 ## 验证
 
+| 检查 | 证据 | 结果 |
+| --- | --- | --- |
+| master CI | run `46585409607` / job `142429966308` | success |
+| tag CI | run `46585569796` / job `142430509153` | success |
+| JUnit（tag） | artifact `15456683369` | 29/29，0 failed / 0 error / 0 skipped |
+| 覆盖率（CI） | 行 81.03%，分支 63.82%，合计 77.12% | 阈值 75% 通过 |
+| 静态检查 | CI Ruff step | 通过 |
+| GHCR | `ghcr.io/wushiyi105-jpg/fixture-forge:0.1.3` | `sha256:68b1f5f265c3d928a5bad6ed485e511c5762979c09bce868edef3c6ea4485fa3` |
+| 帮助页 | `/help` 200，3,795 bytes | 罗之之 / 15071889700 |
+| 健康检查 | `/health` 200 | `0.1.3`，1 个 schema |
+
 - 本机：29 passed，coverage 81%，ruff 通过。
 - `/health` 实跑返回 `{"status":"ok","version":"0.1.3","schemas":1}`。
 - `/help` 实跑返回 HTTP 200、3,795 bytes；作者区为 `罗之之 · 15071889700`，旧署名 `shiyi` 与旧号 `18384198104` 未出现。
 - 11 张新截图由 `scripts/capture_ui.py` 在本机真实服务上截取；390px 视口 `scrollWidth=390`。指标与哈希见 `assets/evidence/fixture-forge-v0.1.3-ui.json`、`docs/UI-EVIDENCE.md`。
 - 本机 ZIP 包哈希为 `30468ef03e936b224800c8127e25bb8146f65ba0f120ea6cdfd1109a58daaddd`；仓内 Linux 样例仍为 `133f7fcf2e166f4f83eff6899e5be35f02c6aa00de7ef8f0ef617c97c26da458`，包内五个内容文件逐字节一致。
-- master/tag CI 运行记录见本次提交的 GitHub Actions；tag 构建 GHCR 镜像。
 
 ## 产物
 
