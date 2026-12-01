@@ -1,6 +1,6 @@
 # 变更记录
 
-## 0.1.2 · 2026-12-01（代码已推送 master，待发布 tag）
+## 0.1.2 · 2026-12-01（已发布）
 
 - 领域层重做为字段合同 + 场景合同：CSV/JSON 字段解析、9 种字段类型、min/max/enum/unique/nullable 校验、9 种边界场景。
 - 生成器改为固定种子确定性生成：正常 `N-xx`、边界/无效 `B-xx`，每行带 `expected_code` / `actual_codes` / `row_status`。
@@ -15,7 +15,7 @@
 - 新增 `examples/order-sample/` 真实六件套、11 张 Playwright 截图、`docs/PAGES.md` / `docs/UI-EVIDENCE.md` / `docs/RELEASE_NOTES.md`。
 - CI 工作流准备迁移、pytest + coverage、JUnit；新增 `Dockerfile` 与 GHCR release 工作流。
 - 删除旧 `tests/test_domain.py`（仍指向已移除的 `reconcile.run`）。
-- 已推送 master；同提交 CI run `46561529877` 通过：29/29、coverage 77.12%、Ruff、空库迁移和 CLI smoke 均通过。tag / GitHub Release / GHCR 待发布。
+- master 与 tag `v0.1.2` 的 CI 均通过；tag CI `46561878827` 为 29/29、coverage 77.12%。GitHub Release 已创建，GHCR `v0.1.2` 已推送。
 
 ## 0.1.1 · 2026-11-29
 

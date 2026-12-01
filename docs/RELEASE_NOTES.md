@@ -1,6 +1,6 @@
 # v0.1.2 发布说明
 
-> 状态：代码已推送 `master`，待创建 `v0.1.2` tag、GitHub Release 与 GHCR。以下 CI 数字来自同提交 master 运行，不把本地截图当作远端证据。
+> 状态：**v0.1.2 已发布**。tag `v0.1.2` 指向 `736f3f5`；GitHub Release、GHCR 镜像和 tag CI 均已产生。
 
 ## 产品变化
 
@@ -18,13 +18,16 @@ Fixture Forge 从「按 schema 生成 CSV」升级为「字段合同 + 场景合
 | 检查 | 证据 | 结果 |
 | --- | --- | --- |
 | master CI | run `46561529877` / job `142349939127` | success |
-| JUnit | `pytest.xml` artifact `15444614839` | 29/29，0 failed / 0 error / 0 skipped |
+| tag CI | run `46561878827` / job `142351110030` | success |
+| JUnit（tag） | artifact `15445604384` | 29/29，0 failed / 0 error / 0 skipped |
 | 覆盖率 | `coverage.xml`，branch | 77.12%，阈值 75% |
-| 静态检查 | master CI Ruff step | 通过 |
-| 空库迁移 | master CI `0001 -> 0002` | 通过 |
+| 静态检查 | CI Ruff step | 通过 |
+| 空库迁移 | CI `0001 -> 0002` | 通过 |
 | CLI smoke | `demo.log` / `doctor.log` | 通过 |
 | 真实样例 | `examples/order-sample/` | 六件套齐全 |
 | UI | `docs/UI-EVIDENCE.md` | 11 张截图 + 5 帧关键帧 GIF |
+| GitHub Release | `https://github.com/wushiyi105-jpg/fixture-forge/releases/tag/v0.1.2` | 已发布 |
+| GHCR | `ghcr.io/wushiyi105-jpg/fixture-forge:v0.1.2` | `sha256:f450bcbb6f0581bb7cbbf48584e52c7c2629759adce88a0e32a088b272f8c011` |
 
 样例包哈希：
 
@@ -42,19 +45,23 @@ Fixture Forge 从「按 schema 生成 CSV」升级为「字段合同 + 场景合
 - `.github/workflows/release.yml`：推送 `v*` tag 时构建并推送 GHCR 镜像。
 - `Dockerfile`：Python 3.12-slim，启动前执行 `alembic upgrade head`，监听 8000。
 
-## 尚未完成
+## 发布结果
 
-1. **tag / Release / GHCR 待本轮发布后补链接**；当前只有 master CI。
-2. **未做真实模型连接验收**：CI 不调用第三方模型；需要用户自己的 Key。
-3. **未做真实用户试用 / 弱网 / Safari、Firefox 兼容测试**。
-4. **未回写任务表**：发布完成后回写 `TASKS.md` 和交付清单。
+1. tag `v0.1.2` 已推送；tag `test` workflow 成功，`release` workflow 成功并推送 GHCR。
+2. GitHub Release 已创建；证据包与 `.sha256` 作为附件上传。
+3. `TASKS.md` 与交付清单在发布完成后回写。
 
-## 发布步骤
+## 仍待验证
+
+1. **未做真实模型连接验收**：CI 不调用第三方模型；需要用户自己的 Key。
+2. **未做真实用户试用 / 弱网 / Safari、Firefox 兼容测试**。
+3. 截图来自本地 Playwright + Chromium，不是 CI 生成；CI 只跑测试和 CLI smoke。
+
+## 已执行的发布命令
 
 ```bash
-git status --short
 git tag -a v0.1.2 -m "Fixture Forge v0.1.2"
-git push origin master --follow-tags
+git push origin v0.1.2
 ```
 
 发布后核对：
