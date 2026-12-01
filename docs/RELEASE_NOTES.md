@@ -18,6 +18,7 @@
 - 空库 `alembic upgrade head`：`0001 -> 0002`；`seed --reset` 创建订单验收样本 r1；`doctor` 返回 `version=0.1.4 status=ok schemas=1 runs=1`。
 - `demo`：种子 `20261201` 生成 14 行（8 正常 / 2 边界 / 4 故意无效），包哈希 `30468ef03e936b224800c8127e25bb8146f65ba0f120ea6cdfd1109a58daaddd`。
 - 导出样本合同版本仍为 `0.1.2`，既有 `examples/order-sample` 六件套字节不变。
+- master CI [46709865811](https://github.com/wushiyi105-jpg/fixture-forge/actions/runs/46709865811)：30/30、0 失败、coverage 77.50%，`Mypy` step 20 源文件 0 问题；CI demo 包哈希 `133f7fcf2e166f4f83eff6899e5be35f02c6aa00de7ef8f0ef617c97c26da458`。
 
 ## 产物
 
