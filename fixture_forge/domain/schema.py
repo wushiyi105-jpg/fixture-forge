@@ -199,7 +199,10 @@ def _spec_from_mapping(row: dict[str, Any], index: int) -> FieldSpec:
         raise DomainError(f"字段 {name} 的 min 不能大于 max")
     if type_name == "decimal":
         for label_name, number in (("min", min_value), ("max", max_value)):
-            if number is not None and number.as_tuple().exponent < -2:
+            if number is None:
+                continue
+            exponent = number.as_tuple().exponent
+            if isinstance(exponent, int) and exponent < -2:
                 raise DomainError(f"字段 {name} 的 {label_name} 最多两位小数")
 
     return FieldSpec(
@@ -295,7 +298,8 @@ def value_issues(spec: FieldSpec, value: Any) -> list[dict[str, str]]:
             return [_value_issue(spec, "format", "不是有效小数")]
         if not number.is_finite():
             return [_value_issue(spec, "format", "必须是有限小数")]
-        if number.as_tuple().exponent < -2:
+        exponent = number.as_tuple().exponent
+        if isinstance(exponent, int) and exponent < -2:
             return [_value_issue(spec, "scale", "最多两位小数")]
     elif spec.type == "int":
         if not re.fullmatch(r"-?\d+", text):

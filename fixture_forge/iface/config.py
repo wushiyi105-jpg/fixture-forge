@@ -1,12 +1,14 @@
 """产品配置：文案、样例、字段与视觉变量只在这里改。"""
 from __future__ import annotations
 
+from typing import Any
+
 from fixture_forge.domain.schema import KIND_CODES, KIND_LABELS, SCENARIO_KINDS, TYPE_LABELS
 
-PRODUCT = {
+PRODUCT: dict[str, Any] = {
     "name": "Fixture Forge",
     "cn": "样本工坊",
-    "version": "0.1.3",
+    "version": "0.1.4",
     "scope": "local",
     "slug": "fixture-forge",
     "pkg": "fixture_forge",

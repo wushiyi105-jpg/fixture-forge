@@ -1,7 +1,9 @@
 from fastapi.testclient import TestClient
 
 from fixture_forge.adapters.db import workspace
+from fixture_forge.iface import web
 from fixture_forge.iface.config import PRODUCT
+from fixture_forge.iface.settings_store import SettingsStore
 from fixture_forge.iface.web import app
 
 
@@ -91,7 +93,7 @@ def test_other_pages_and_health():
         assert client.get(path).status_code == 200, path
     health = client.get("/health")
     assert health.status_code == 200
-    assert health.json()["version"] == "0.1.3"
+    assert health.json()["version"] == "0.1.4"
     assert "schemas" in health.json()
 
 
@@ -118,3 +120,30 @@ def test_stale_after_real_update_keeps_no_write_and_shows_both_revisions():
     assert "revision 2" in stale.text
     assert "没有写入任何数据" in stale.text or "没有覆盖" in stale.text
     assert len(workspace.list_runs(100)) == before_runs
+
+
+def test_settings_save_banner_and_refresh(tmp_path, monkeypatch):
+    store = SettingsStore(tmp_path / "settings.json")
+    monkeypatch.setattr(web, "settings_store", store)
+    client = TestClient(web.app)
+    saved = client.post(
+        "/app/settings",
+        data={"display_name": "样本工坊值班", "unit": "份"},
+        follow_redirects=False,
+    )
+    assert saved.status_code == 303
+    assert saved.headers["location"] == "/app/settings?saved=1"
+    saved_page = client.get("/app/settings?saved=1")
+    assert saved_page.status_code == 200
+    assert 'role="status"' in saved_page.text
+    assert "设置已保存。" in saved_page.text
+    assert "样本工坊值班" in saved_page.text
+    assert 'value="份"' in saved_page.text
+    refreshed = client.get("/app/settings")
+    assert refreshed.status_code == 200
+    assert "设置已保存。" not in refreshed.text
+    assert "样本工坊值班" in refreshed.text
+    assert 'value="份"' in refreshed.text
+    stored = store.read()
+    assert stored["display_name"] == "样本工坊值班"
+    assert stored["unit"] == "份"

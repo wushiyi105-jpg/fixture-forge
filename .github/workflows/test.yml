@@ -26,6 +26,9 @@ jobs:
       - name: Ruff
         run: uv run ruff check .
 
+      - name: Mypy
+        run: uv run mypy fixture_forge
+
       - name: Migrate from empty database
         run: |
           rm -f "$FIXTURE_FORGE_DB"

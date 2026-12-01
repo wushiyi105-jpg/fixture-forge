@@ -421,18 +421,24 @@ def me(request: Request):
 
 
 @app.get("/app/settings")
-def settings_page(request: Request):
+def settings_page(request: Request, saved: int = 0):
     return TEMPLATES.TemplateResponse(
         request,
         "settings.html",
-        {"p": PRODUCT, "settings": load_settings(), "ai": settings_store.ai_view(), "title": "设置"},
+        {
+            "p": PRODUCT,
+            "settings": load_settings(),
+            "ai": settings_store.ai_view(),
+            "notice": "设置已保存。" if saved else "",
+            "title": "设置",
+        },
     )
 
 
 @app.post("/app/settings")
 def save_profile(display_name: str = Form("本机用户"), unit: str = Form("份")):
     save_settings(display_name, unit)
-    return RedirectResponse("/app/settings", status_code=303)
+    return RedirectResponse("/app/settings?saved=1", status_code=303)
 
 
 @app.get("/app/settings/ai")

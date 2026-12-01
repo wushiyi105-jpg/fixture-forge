@@ -84,15 +84,17 @@ def _base_value(spec: FieldSpec, seed: int, index: int, rng: random.Random) -> s
             raise DomainError(f"{spec.name} 的整数上下限不成立")
         return str(rng.randint(low, high))
     if spec.type == "decimal":
-        low = spec.min if spec.min is not None else Decimal("0.01")
-        high = spec.max if spec.max is not None else Decimal("999999.99")
-        if low > high:
+        low_dec = spec.min if spec.min is not None else Decimal("0.01")
+        high_dec = spec.max if spec.max is not None else Decimal("999999.99")
+        if low_dec > high_dec:
             raise DomainError(f"{spec.name} 的小数上下限不成立")
-        span = high - low
-        value = low + (span * Decimal(str(rng.random()))).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
-        if value > high:
-            value = high
-        return _decimal_text(value)
+        span = high_dec - low_dec
+        value_dec = low_dec + (span * Decimal(str(rng.random()))).quantize(
+            Decimal("0.01"), rounding=ROUND_HALF_UP
+        )
+        if value_dec > high_dec:
+            value_dec = high_dec
+        return _decimal_text(value_dec)
     raise DomainError(f"字段 {spec.name} 的类型 {spec.type} 没有生成器")
 
 
@@ -368,7 +370,7 @@ def generate(
     if seed < 0 or seed > 2_147_483_647:
         raise DomainError("随机种子需在 0–2147483647 之间")
     rng = random.Random(seed)
-    seen = {spec.name: set() for spec in fields if spec.unique}
+    seen: dict[str, set[str]] = {spec.name: set() for spec in fields if spec.unique}
     normal_rows = _normal_rows(fields, count, seed, rng, seen)
     scenario_rows: list[_Row] = []
     for index, scenario in enumerate(scenarios, start=1):

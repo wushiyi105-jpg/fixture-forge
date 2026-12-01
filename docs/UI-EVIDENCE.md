@@ -1,4 +1,24 @@
-# UI 证据 · v0.1.3
+# UI 证据 · v0.1.4
+
+以下 11 张静态截图由 Playwright 驱动 Microsoft Edge `158.0.4370.45`，在本机 `python -m fixture_forge web --port 8132` 实跑后截取；采集脚本为 `scripts/capture_settings_v014.py`，隔离数据库 `data/ui-v014.db`、设置文件 `data/ui-v014-settings.json`。指标、检查项与 SHA-256 见 `assets/evidence/fixture-forge-v0.1.4-settings-ui.json`（4,833 bytes，33 项检查全 true）。截图来自当前工作副本，不是效果图。
+
+| 文件 | 视口 | 页面 | 说明 |
+| --- | --- | --- | --- |
+| `assets/shots/21-settings-1280-initial.png` | 1280×1000 | 设置 `/app/settings` | 初始态，无保存提示 |
+| `assets/shots/22-settings-1280-saved.png` | 1280×1000 | 设置 `?saved=1` | 保存后 `role="status"` 显示「设置已保存。」，显示名/单位已写入 |
+| `assets/shots/23-settings-1280-refreshed.png` | 1280×1000 | 设置 `/app/settings` | 去掉查询串刷新，提示消失，显示名/单位保留；与初始态字节相同 |
+| `assets/shots/24-settings-768-saved.png` | 768×900 | 设置 `?saved=1` | 768 视口保存提示可见，无横向溢出 |
+| `assets/shots/25-settings-768-refreshed.png` | 768×900 | 设置 `/app/settings` | 768 刷新后提示消失，值保留 |
+| `assets/shots/26-settings-390-saved.png` | 390×844（DPR 2） | 设置 `?saved=1` | 手机保存提示可见，无横向溢出 |
+| `assets/shots/27-settings-390-refreshed.png` | 390×844（DPR 2） | 设置 `/app/settings` | 手机刷新后提示消失，值保留 |
+| `assets/shots/28-settings-360-saved.png` | 360×800（DPR 2） | 设置 `?saved=1` | 360 视口保存提示可见，无横向溢出 |
+| `assets/shots/29-settings-360-refreshed.png` | 360×800（DPR 2） | 设置 `/app/settings` | 360 刷新后提示消失，值保留 |
+| `assets/shots/30-workbench-768.png` | 768×900 | 工作台 `/app` | 768 视口工作台，字段表与场景表无页面级横溢 |
+| `assets/shots/31-workbench-360.png` | 360×800（DPR 2） | 工作台 `/app` | 360 视口工作台，字段表与场景表无页面级横溢 |
+
+真实 HTTP 断言：`POST /app/settings` 返回 303、`Location: /app/settings?saved=1`；设置文件写入 `display_name=样本工坊值班`、`unit=份`、`schema_version=2`。所有 4 个视口的 `scrollWidth` 与 `bodyScrollWidth` 均不大于 `clientWidth`。
+
+## v0.1.3 历史
 
 以下 11 张静态截图由 Playwright 驱动 Chromium，在本机 `python -m fixture_forge web --port 8131` 实跑后截取；采集脚本为 `scripts/capture_ui.py`，指标与 SHA-256 见 `assets/evidence/fixture-forge-v0.1.3-ui.json`。截图来自当前工作副本，不是效果图。
 
@@ -32,4 +52,4 @@
 - 截图是本机当前工作副本的实跑，不是 GitHub Actions 产物；CI 只运行测试、迁移与 CLI smoke，不重生成截图。
 - 未做真实用户试用、真实手机键盘、弱网、Safari/Firefox 兼容测试。
 - AI 助手只验证了未配置/失败保留原文的边界，没有用真实第三方 Key 做成功连接验收。
-- 旧 v0.1.2 截图已被本轮 11 张新截图覆盖；v0.1.1 及更早历史仍可从 git 历史查看。
+- 旧 v0.1.2 截图已被 v0.1.3 的 11 张截图覆盖；v0.1.4 另加 11 张设置页/视口截图，当前共 22 张静态截图；v0.1.1 及更早历史仍可从 git 历史查看。

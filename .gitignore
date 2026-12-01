@@ -8,6 +8,10 @@ data/*.db
 data/settings.json
 data/.settings.key
 data/*.key
+data/ui-v*/
+data/ui-v*.json
+data/ui-capture-*
+data/verify-*/
 *.egg-info/
 dist/
 build/

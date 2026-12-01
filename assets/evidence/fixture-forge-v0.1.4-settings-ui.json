@@ -1,0 +1,145 @@
+{
+  "version": "0.1.4",
+  "browser_name": "Microsoft Edge",
+  "browser_version": "158.0.4370.45",
+  "base": "http://127.0.0.1:8132",
+  "settings_file": "D:\\agent-portfolio\\_new24\\fixture-forge\\data\\ui-v014-settings.json",
+  "display_name": "样本工坊值班",
+  "unit": "份",
+  "screenshots": [
+    {
+      "file": "assets/shots/21-settings-1280-initial.png",
+      "bytes": 113952,
+      "sha256": "8d813551dc415f0c68ced60c40fbad858f9e22719a4ea8ac4568c8e10b49e8d2",
+      "innerWidth": 1280,
+      "clientWidth": 1280,
+      "scrollWidth": 1280,
+      "bodyScrollWidth": 1280
+    },
+    {
+      "file": "assets/shots/22-settings-1280-saved.png",
+      "bytes": 115860,
+      "sha256": "87e2452dbb482e09ef54c116296c67c66c90b89f5c975f2a668d07b67f347eee",
+      "innerWidth": 1280,
+      "clientWidth": 1280,
+      "scrollWidth": 1280,
+      "bodyScrollWidth": 1280
+    },
+    {
+      "file": "assets/shots/23-settings-1280-refreshed.png",
+      "bytes": 113952,
+      "sha256": "8d813551dc415f0c68ced60c40fbad858f9e22719a4ea8ac4568c8e10b49e8d2",
+      "innerWidth": 1280,
+      "clientWidth": 1280,
+      "scrollWidth": 1280,
+      "bodyScrollWidth": 1280
+    },
+    {
+      "file": "assets/shots/24-settings-768-saved.png",
+      "bytes": 99035,
+      "sha256": "f500c9ea29cf9b314d4910b153b673fe05d28625f2ff31cc9db775f2ccc2513c",
+      "innerWidth": 768,
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "bodyScrollWidth": 768
+    },
+    {
+      "file": "assets/shots/25-settings-768-refreshed.png",
+      "bytes": 97252,
+      "sha256": "b87ba15eb1c081801ff6b67c852c38b2a16994e7e1b78001f08d3308d309e059",
+      "innerWidth": 768,
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "bodyScrollWidth": 768
+    },
+    {
+      "file": "assets/shots/26-settings-390-saved.png",
+      "bytes": 128409,
+      "sha256": "ca86f73fd77f266368c07dbfc0812e549ede148834a1641ea823cc8078d4f01d",
+      "innerWidth": 390,
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "bodyScrollWidth": 390
+    },
+    {
+      "file": "assets/shots/27-settings-390-refreshed.png",
+      "bytes": 134185,
+      "sha256": "9c75491a8b4c7d57bbb02b0b1aa1089de62fa722bf2c99332a315499fc245e2f",
+      "innerWidth": 390,
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "bodyScrollWidth": 390
+    },
+    {
+      "file": "assets/shots/28-settings-360-saved.png",
+      "bytes": 120101,
+      "sha256": "436172a09eecd368c581f11379697d845b1606d787559e28249413aca02ae63e",
+      "innerWidth": 360,
+      "clientWidth": 360,
+      "scrollWidth": 360,
+      "bodyScrollWidth": 360
+    },
+    {
+      "file": "assets/shots/29-settings-360-refreshed.png",
+      "bytes": 126031,
+      "sha256": "baa11930261f2a0ec8bcd5fdd7867e558b1b6317a2c731ba18d7dc60072362b4",
+      "innerWidth": 360,
+      "clientWidth": 360,
+      "scrollWidth": 360,
+      "bodyScrollWidth": 360
+    },
+    {
+      "file": "assets/shots/30-workbench-768.png",
+      "bytes": 81016,
+      "sha256": "69407cc523a76146130baf8fe70b18da6a6d820183aca4206e8594a4d69333f0",
+      "innerWidth": 768,
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "bodyScrollWidth": 768
+    },
+    {
+      "file": "assets/shots/31-workbench-360.png",
+      "bytes": 143939,
+      "sha256": "50c12e1fb5d859ef81308466963ce7aa9d7ce9e1b171f99a5286e975d563bb22",
+      "innerWidth": 360,
+      "clientWidth": 360,
+      "scrollWidth": 360,
+      "bodyScrollWidth": 360
+    }
+  ],
+  "checks": {
+    "post_303": true,
+    "location_saved": true,
+    "settings_file_matches": true,
+    "1280_initial_no_banner": true,
+    "1280_saved_banner": true,
+    "1280_saved_values": true,
+    "1280_refresh_clears_banner": true,
+    "1280_refresh_keeps_values": true,
+    "1280_no_horizontal_overflow": true,
+    "1280_refreshed_no_horizontal_overflow": true,
+    "768_initial_no_banner": true,
+    "768_saved_banner": true,
+    "768_saved_values": true,
+    "768_refresh_clears_banner": true,
+    "768_refresh_keeps_values": true,
+    "768_no_horizontal_overflow": true,
+    "768_refreshed_no_horizontal_overflow": true,
+    "390_initial_no_banner": true,
+    "390_saved_banner": true,
+    "390_saved_values": true,
+    "390_refresh_clears_banner": true,
+    "390_refresh_keeps_values": true,
+    "390_no_horizontal_overflow": true,
+    "390_refreshed_no_horizontal_overflow": true,
+    "360_initial_no_banner": true,
+    "360_saved_banner": true,
+    "360_saved_values": true,
+    "360_refresh_clears_banner": true,
+    "360_refresh_keeps_values": true,
+    "360_no_horizontal_overflow": true,
+    "360_refreshed_no_horizontal_overflow": true,
+    "workbench_768_no_horizontal_overflow": true,
+    "workbench_360_no_horizontal_overflow": true
+  }
+}

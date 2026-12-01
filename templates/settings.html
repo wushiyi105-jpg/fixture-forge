@@ -5,6 +5,7 @@
   <div><p class="eyebrow">SETTINGS / 本机单用户</p><h1>先确认称呼和单位。</h1><p class="lede">这些设置只保存在本机 data/settings.json；模型 Key 单独加密，不写进可读字段。</p></div>
   <a class="btn btn-quiet" href="/app/me">个人主页</a>
 </section>
+{% if notice %}<div class="alert soft oktext" role="status">{{ notice }}</div>{% endif %}
 <div class="two-col">
   <section class="panel">
     <div class="panel-head"><div><span class="eyebrow">PROFILE</span><h2>工作资料</h2></div></div>

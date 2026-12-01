@@ -1,5 +1,14 @@
 # 变更记录
 
+## 0.1.4 · 2026-12-02
+
+- 包级 mypy 进 CI：`uv run mypy fixture_forge` 作为独立 step，20 个源文件 0 问题。
+- 修 18 个 mypy 类型错误：`PRODUCT` 显式 `dict[str, Any]`、`Decimal.as_tuple().exponent` 收窄为 `int`、生成器小数分支变量分离、`seen` 显式标注。
+- 设置页 `POST /app/settings` 303 到 `?saved=1`，页面显示 `role="status"` 的「设置已保存。」；去掉查询串刷新后提示消失，显示名与单位保留。
+- 新增 `test_settings_save_banner_and_refresh`，测试 29 → 30，coverage 77.50%。
+- 补 1280/768/390/360 设置页保存/刷新截图与工作台 768/360 截图，全部检查 `scrollWidth <= innerWidth`。
+- 导出样本合同版本仍为 `0.1.2`，既有六件套字节不变；v0.1.3 tag 与 Release 保持不动。
+
 ## 0.1.3 · 2026-12-01
 
 - 署名补丁：按 `signature-map.md` 将作者从 `shiyi` 修正为 `罗之之`，补充联系方式 `15071889700`。
