@@ -13,7 +13,6 @@ jobs:
     env:
       FIXTURE_FORGE_DB: /tmp/fixture-forge-ci.db
       FIXTURE_FORGE_SETTINGS: /tmp/fixture-forge-settings.json
-      FIXTURE_FORGE_SECRET: /tmp/fixture-forge-secret.key
     steps:
       - uses: actions/checkout@v4
 
