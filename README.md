@@ -20,7 +20,7 @@ Fixture Forge 只解决一个明确时刻：同一个种子，永远生成同一
 - `fixture.csv` 1263 B / `fixture.json` 9398 B / `expectations.csv` 624 B
 - `manifest.json` 1094 B / `SHA256SUMS.txt` 240 B / `fixture-pack.zip` 3459 B
 
-同一份代码、同一个种子、同一份字段与场景，ZIP 内容同字节；ZIP 内部固定时间戳，生成结果不依赖当前时间、网络或随机 UUID。
+同一份代码、同一个种子、同一份字段与场景，在同一 Python/zlib 平台上 ZIP 内容同字节；ZIP 内部固定时间戳，生成结果不依赖当前时间、网络或随机 UUID。不同 zlib 构建的 deflate 容器字节可能不同，但包内五个内容文件逐字节一致；示例包哈希是 Linux 生成值。
 
 ## 跑起来
 
@@ -153,7 +153,7 @@ CI 在 `.github/workflows/test.yml` 中执行同样的锁依赖、Ruff、迁移�
 - 本地单机版，无多用户登录；身份与偏好存 `data/settings.json`。
 - 真实模型连接需要用户自己的 Key；CI 不做第三方模型验收。
 - 附件上传入口只保留字段，当前不保存原始文件。
-- 当前云主机没有 GitHub 凭据，因此 `v0.1.2` 的 push / tag / Release / GHCR 尚未发生；不要把本地测试与截图当作远端 CI 或 Release 证据。发布步骤见 [`docs/RELEASE_NOTES.md`](docs/RELEASE_NOTES.md)。
+- ZIP 的 deflate 容器字节受 zlib 构建影响；包内五个内容文件逐字节一致，`examples/order-sample` 的固定哈希是 Linux 生成值。
 
 ## 许可
 

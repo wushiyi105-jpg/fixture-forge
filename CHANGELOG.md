@@ -5,7 +5,8 @@
 - 领域层重做为字段合同 + 场景合同：CSV/JSON 字段解析、9 种字段类型、min/max/enum/unique/nullable 校验、9 种边界场景。
 - 生成器改为固定种子确定性生成：正常 `N-xx`、边界/无效 `B-xx`，每行带 `expected_code` / `actual_codes` / `row_status`。
 - 生成后强制核对：正常/边界必须零错误；故意无效必须只出现声明错误码，否则整包失败。
-- 六件套真实产物：`fixture.csv`、`fixture.json`、`expectations.csv`、`manifest.json`、`SHA256SUMS.txt`、`fixture-pack.zip`；ZIP 固定时间戳，同内容同字节。
+- 六件套真实产物：`fixture.csv`、`fixture.json`、`expectations.csv`、`manifest.json`、`SHA256SUMS.txt`、`fixture-pack.zip`；ZIP 固定时间戳，同一 zlib 构建内同内容同字节。
+- 加入 `.gitattributes` 固定示例文本行尾；ZIP 外层 deflate 容器可能随 zlib 版本不同，测试核对包内成员内容，示例固定哈希保留 Linux 生成值。
 - Web 重做为完整工作台：落地页、`/app` 双栏编辑/预检、模板库、运行历史、运行详情、六类下载、旧记录 307 兼容。
 - 新增 409 revision 冲突页、404 页；冲突不写库，并保留刚提交内容。
 - SQLite 新表 `fixture_schemas` / `fixture_scenarios` / `fixture_runs`；Alembic `0002_fixture_workbench.py` 支持空库 `0001 -> 0002`。

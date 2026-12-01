@@ -34,6 +34,8 @@ Fixture Forge 从「按 schema 生成 CSV」升级为「字段合同 + 场景合
 
 真实产物在 [`examples/order-sample`](../examples/order-sample)。`fixture.csv` 1263 B、`fixture.json` 9398 B、`expectations.csv` 624 B、`manifest.json` 1094 B、`SHA256SUMS.txt` 240 B、`fixture-pack.zip` 3459 B。
 
+样例 ZIP 的外层哈希为 Linux zlib 生成值；不同 zlib 构建可能产生不同 deflate 容器字节，但包内五个内容文件逐字节一致，`tests/test_examples.py` 会在所有平台核对成员内容。
+
 ## 已准备的发布自动化
 
 - `.github/workflows/test.yml`：`uv sync --locked` → Ruff → Alembic 空库升级 → pytest + coverage + JUnit → artifacts。

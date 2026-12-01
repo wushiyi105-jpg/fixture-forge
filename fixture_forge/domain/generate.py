@@ -314,6 +314,9 @@ def _zip_bytes(files: dict[str, bytes]) -> bytes:
         for name in sorted(files):
             info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
+            # Fix the "version made by" host byte so Linux and Windows produce
+            # byte-identical archives, not just equal extracted contents.
+            info.create_system = 3
             info.external_attr = 0o644 << 16
             archive.writestr(info, files[name])
     return buffer.getvalue()
