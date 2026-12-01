@@ -19,6 +19,14 @@
 - `demo`：种子 `20261201` 生成 14 行（8 正常 / 2 边界 / 4 故意无效），包哈希 `30468ef03e936b224800c8127e25bb8146f65ba0f120ea6cdfd1109a58daaddd`。
 - 导出样本合同版本仍为 `0.1.2`，既有 `examples/order-sample` 六件套字节不变。
 - master CI [46709865811](https://github.com/wushiyi105-jpg/fixture-forge/actions/runs/46709865811)：30/30、0 失败、coverage 77.50%，`Mypy` step 20 源文件 0 问题；CI demo 包哈希 `133f7fcf2e166f4f83eff6899e5be35f02c6aa00de7ef8f0ef617c97c26da458`。
+- tag CI [46711419192](https://github.com/wushiyi105-jpg/fixture-forge/actions/runs/46711419192)：30/30、coverage 77.50%；tag release CI [46711419184](https://github.com/wushiyi105-jpg/fixture-forge/actions/runs/46711419184) ghcr job success。
+- GHCR：`ghcr.io/wushiyi105-jpg/fixture-forge:v0.1.4` digest `sha256:18d327e4b58b3077f8f9fbf07e5524e042afb2f0fe74d495285240b82b8a7ab7`。
+
+## Release 资产
+
+- `fixture-forge-v0.1.4-evidence.zip`：4,090,046 bytes，114 entries，SHA-256 `90473756467a59e7eaa7092c09918c49ea5dae62ad3b0e37b5c320245a3f9636`。
+- `fixture-forge-v0.1.4-evidence.zip.sha256`：101 bytes，内容与 ZIP 摘要一致。
+- 资产下载复算一致；ZIP 含 22 张截图、v0.1.4 UI JSON、tag CI 的 JUnit/log/coverage、v0.1.4 文档与样例六件套。
 
 ## 产物
 
