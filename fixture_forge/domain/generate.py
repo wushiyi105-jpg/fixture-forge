@@ -293,6 +293,7 @@ def _manifest_bytes(
     payload = {
         "contract": "fixture-forge.v1",
         "product": "Fixture Forge",
+        # 这是导出样本合同版本，不随应用署名补丁变化。
         "version": "0.1.2",
         "schema_name": schema_name,
         "schema": schema_to_csv(fields),

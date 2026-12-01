@@ -21,8 +21,8 @@
     <p>默认 <code>data/fixture-forge.db</code> 保存模板和运行；<code>data/settings.json</code> 保存本机设置；Key 以 Fernet 密文保存在同目录。导出文件从运行详情重新生成。</p>
     <h2>AI 边界</h2>
     <p>助手只提候选字段，保存仍走原表单校验；未配置、超时、鉴权失败或 JSON 错误都会保留原文。模型 Key 由使用者自己配置，CI 不请求第三方模型。</p>
-    <h2>支持</h2>
-    <p>在 GitHub 仓开 Issue，附运行 ID、种子和复现输入；不要贴 Key 或隐私原文。</p>
+    <h2 id="project-author">作者与支持</h2>
+    <p>作者：{{ p.author }} · {{ p.author_phone }}。在 GitHub 仓开 Issue，附运行 ID、种子和复现输入；不要贴 Key 或隐私原文。</p>
   </article>
 </div>
 {% endblock %}

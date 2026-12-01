@@ -4,7 +4,7 @@
 
 Fixture Forge 只解决一个明确时刻：同一个种子，永远生成同一批测试数据。输入是字段合同和边界场景，输出是正常行、边界行、故意无效行，以及每行的期望错误和实际错误。样本、期望表、manifest、校验和与 ZIP 一起交付，失败点不用靠口头解释。
 
-当前版本：`0.1.2`。
+当前版本：`0.1.3`（署名补丁；导出样本合同版本仍为 `0.1.2`）。
 
 ## 真实样例
 
@@ -20,7 +20,7 @@ Fixture Forge 只解决一个明确时刻：同一个种子，永远生成同一
 - `fixture.csv` 1263 B / `fixture.json` 9398 B / `expectations.csv` 624 B
 - `manifest.json` 1094 B / `SHA256SUMS.txt` 240 B / `fixture-pack.zip` 3459 B
 
-同一份代码、同一个种子、同一份字段与场景，在同一 Python/zlib 平台上 ZIP 内容同字节；ZIP 内部固定时间戳，生成结果不依赖当前时间、网络或随机 UUID。不同 zlib 构建的 deflate 容器字节可能不同，但包内五个内容文件逐字节一致；示例包哈希是 Linux 生成值。
+同一份代码、同一个种子、同一份字段与场景，在同一 Python/zlib 平台上 ZIP 内容同字节；ZIP 内部固定时间戳，生成结果不依赖当前时间、网络或随机 UUID。不同 zlib 构建的 deflate 容器字节可能不同，但包内五个内容文件逐字节一致；示例包哈希是 Linux 生成值。包内 `manifest.json` 的 `version` 是导出样本合同版本，仍为 `0.1.2`，不随本次署名补丁变化。
 
 ## 跑起来
 
@@ -157,4 +157,10 @@ CI 在 `.github/workflows/test.yml` 中执行同样的锁依赖、Ruff、迁移�
 
 ## 许可
 
-MIT。作者署名 shiyi。
+MIT。
+
+## 作者
+
+罗之之 · GitHub [@wushiyi105-jpg](https://github.com/wushiyi105-jpg) · 15071889700
+
+v0.1.3 仅修正署名、联系方式和版本元数据；业务逻辑、导出样本合同与 v0.1.2 相同。

@@ -6,7 +6,7 @@ from fixture_forge.domain.schema import KIND_CODES, KIND_LABELS, SCENARIO_KINDS,
 PRODUCT = {
     "name": "Fixture Forge",
     "cn": "样本工坊",
-    "version": "0.1.2",
+    "version": "0.1.3",
     "scope": "local",
     "slug": "fixture-forge",
     "pkg": "fixture_forge",
@@ -66,7 +66,8 @@ PRODUCT = {
     "scenario_kinds": SCENARIO_KINDS,
     "type_labels": TYPE_LABELS,
     "sample_label": "订单验收样本",
-    "author": "shiyi",
+    "author": "罗之之",
+    "author_phone": "15071889700",
     "support": "本地单机 · 数据留在本机",
 }
 

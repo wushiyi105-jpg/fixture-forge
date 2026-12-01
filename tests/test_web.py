@@ -91,7 +91,7 @@ def test_other_pages_and_health():
         assert client.get(path).status_code == 200, path
     health = client.get("/health")
     assert health.status_code == 200
-    assert health.json()["version"] == "0.1.2"
+    assert health.json()["version"] == "0.1.3"
     assert "schemas" in health.json()
 
 

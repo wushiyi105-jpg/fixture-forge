@@ -1,71 +1,37 @@
-# v0.1.2 发布说明
+# v0.1.3 发布说明
 
-> 状态：**v0.1.2 已发布**。tag `v0.1.2` 指向 `736f3f5`；GitHub Release、GHCR 镜像和 tag CI 均已产生。
+> 状态：**署名与版本元数据补丁**。v0.1.2 tag 与 Release 保持不动；v0.1.3 从新提交重新打包。
 
-## 产品变化
+## 本次变更
 
-Fixture Forge 从「按 schema 生成 CSV」升级为「字段合同 + 场景合同 → 可复核样本包」：
-
-- 工作台：字段规格、边界场景、只预检、保存并生成；模板库、运行历史、运行详情。
-- 六件套：CSV、JSON、期望表、manifest、SHA256SUMS、ZIP；下载全部从运行快照取。
-- 期望校验：正常/边界必须无错误；故意无效必须只出现声明的错误码，否则生成失败。
-- 运行留痕：模板 revision、种子、计数、测试目标、包哈希、生成时间。
-- 冲突/缺失：409 revision 冲突不写库并保留输入；404 页面不抛堆栈。
-- AI 边界：仅提出字段候选，用户确认；未配置/超时保留原文，不用本地规则假装 AI。
+- 按 `signature-map.md` 将作者从 `shiyi` 修正为 `罗之之`，补充联系方式 `15071889700`。
+- 同步 `README.md`、页脚、帮助页、`PRODUCT` 配置、`pyproject.toml` 作者和 `uv.lock`。
+- 帮助页新增「作者与支持」区，页脚作者链接到该区。
+- 版本断言更新为 `0.1.3`；导出样本合同版本仍为 `0.1.2`，不改变既有样例包字节。
+- 业务规则、数据库迁移、六件套格式和全部 29 个测试未变。
 
 ## 验证
 
-| 检查 | 证据 | 结果 |
-| --- | --- | --- |
-| master CI | run `46561529877` / job `142349939127` | success |
-| tag CI | run `46561878827` / job `142351110030` | success |
-| JUnit（tag） | artifact `15445604384` | 29/29，0 failed / 0 error / 0 skipped |
-| 覆盖率 | `coverage.xml`，branch | 77.12%，阈值 75% |
-| 静态检查 | CI Ruff step | 通过 |
-| 空库迁移 | CI `0001 -> 0002` | 通过 |
-| CLI smoke | `demo.log` / `doctor.log` | 通过 |
-| 真实样例 | `examples/order-sample/` | 六件套齐全 |
-| UI | `docs/UI-EVIDENCE.md` | 11 张截图 + 5 帧关键帧 GIF |
-| GitHub Release | `https://github.com/wushiyi105-jpg/fixture-forge/releases/tag/v0.1.2` | 已发布 |
-| GHCR | `ghcr.io/wushiyi105-jpg/fixture-forge:v0.1.2` | `sha256:f450bcbb6f0581bb7cbbf48584e52c7c2629759adce88a0e32a088b272f8c011` |
+- 本机：29 passed，coverage 81%，ruff 通过。
+- `/health` 实跑返回 `{"status":"ok","version":"0.1.3","schemas":1}`。
+- `/help` 实跑返回 HTTP 200、3,795 bytes；作者区为 `罗之之 · 15071889700`，旧署名 `shiyi` 与旧号 `18384198104` 未出现。
+- 11 张新截图由 `scripts/capture_ui.py` 在本机真实服务上截取；390px 视口 `scrollWidth=390`。指标与哈希见 `assets/evidence/fixture-forge-v0.1.3-ui.json`、`docs/UI-EVIDENCE.md`。
+- 本机 ZIP 包哈希为 `30468ef03e936b224800c8127e25bb8146f65ba0f120ea6cdfd1109a58daaddd`；仓内 Linux 样例仍为 `133f7fcf2e166f4f83eff6899e5be35f02c6aa00de7ef8f0ef617c97c26da458`，包内五个内容文件逐字节一致。
+- master/tag CI 运行记录见本次提交的 GitHub Actions；tag 构建 GHCR 镜像。
 
-样例包哈希：
+## 产物
 
-```text
-133f7fcf2e166f4f83eff6899e5be35f02c6aa00de7ef8f0ef617c97c26da458
-```
+- `README.md`、`CHANGELOG.md`、`pyproject.toml`、`uv.lock`
+- `templates/base.html`、`templates/help.html`
+- `fixture_forge/iface/config.py`、`fixture_forge/domain/generate.py`
+- `docs/SIGNATURE-AUDIT.md`、`docs/SIGNATURE-HELP-0.1.3.html`
+- `assets/shots/*.png`（11 张）、`assets/evidence/fixture-forge-v0.1.3-ui.json`
+- `scripts/capture_ui.py`
 
-真实产物在 [`examples/order-sample`](../examples/order-sample)。`fixture.csv` 1263 B、`fixture.json` 9398 B、`expectations.csv` 624 B、`manifest.json` 1094 B、`SHA256SUMS.txt` 240 B、`fixture-pack.zip` 3459 B。
+## 已知边界
 
-样例 ZIP 的外层哈希为 Linux zlib 生成值；不同 zlib 构建可能产生不同 deflate 容器字节，但包内五个内容文件逐字节一致，`tests/test_examples.py` 会在所有平台核对成员内容。
-
-## 发布自动化
-
-- `.github/workflows/test.yml`：`uv sync --locked` → Ruff → Alembic 空库升级 → pytest + coverage + JUnit → CLI smoke → artifacts。
-- `.github/workflows/release.yml`：推送 `v*` tag 时构建并推送 GHCR 镜像。
-- `Dockerfile`：Python 3.12-slim，启动前执行 `alembic upgrade head`，监听 8000。
-
-## 发布结果
-
-1. tag `v0.1.2` 已推送；tag `test` workflow 成功，`release` workflow 成功并推送 GHCR。
-2. GitHub Release 已创建；证据包与 `.sha256` 作为附件上传。
-3. `TASKS.md` 与交付清单在发布完成后回写。
-
-## 仍待验证
-
-1. **未做真实模型连接验收**：CI 不调用第三方模型；需要用户自己的 Key。
-2. **未做真实用户试用 / 弱网 / Safari、Firefox 兼容测试**。
-3. 截图来自本地 Playwright + Chromium，不是 CI 生成；CI 只跑测试和 CLI smoke。
-
-## 已执行的发布命令
-
-```bash
-git tag -a v0.1.2 -m "Fixture Forge v0.1.2"
-git push origin v0.1.2
-```
-
-发布后核对：
-
-- `git status` 无未预期文件；`data/*.db`、`data/settings.json`、`.settings.key` 不进仓库。
-- master 与 tag 的 `test` job 都绿；tag 的 `release` workflow 推送 GHCR。
-- GitHub Release 附件放证据包和校验文件，不把本地数据库或密钥打进附件。
+- 本地单机版，无多用户登录；身份与偏好存 `data/settings.json`。
+- 真实模型连接需要用户自己的 Key；CI 不做第三方模型验收。
+- 截图是本机 Windows/Chromium 实跑，不是 GitHub Actions 产物；未做真实手机键盘、弱网、Safari/Firefox 兼容测试。
+- 附件上传入口只保留字段，当前不保存原始文件。
+- ZIP 的 deflate 容器字节受 zlib 构建影响；包内五个内容文件逐字节一致。

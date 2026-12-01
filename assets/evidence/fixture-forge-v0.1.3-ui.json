@@ -1,0 +1,95 @@
+{
+  "version": "0.1.3",
+  "source": "local real server at 127.0.0.1:8131",
+  "run_id": "509351660598",
+  "screenshots": [
+    {
+      "file": "assets/shots/landing-desktop.png",
+      "sha256": "d782496407f2f044d5cc79f530d21cdca821e2302f0c0319dc1ad0c7fb3824e6",
+      "bytes": 357638,
+      "viewport": 1440,
+      "scroll_width": 1440,
+      "full_page": true
+    },
+    {
+      "file": "assets/shots/workbench-desktop.png",
+      "sha256": "e4fd811f793a68603288edbd17a80cb3cd346ab4d8d45e32d45a438c8be7210c",
+      "bytes": 259041,
+      "viewport": 1440,
+      "scroll_width": 1440,
+      "full_page": true
+    },
+    {
+      "file": "assets/shots/run-detail-desktop.png",
+      "sha256": "1b660ad4998b9db5f1cb8f5aad2166fbf43294817b1dcad40ad6be3e086050d8",
+      "bytes": 420337,
+      "viewport": 1440,
+      "scroll_width": 1440,
+      "full_page": true
+    },
+    {
+      "file": "assets/shots/schemas-desktop.png",
+      "sha256": "3ccdc1dbcc9bf2fce4ecee76b513034f831d9f886bf61b75d5717b0bba9e52a6",
+      "bytes": 103289,
+      "viewport": 1440,
+      "scroll_width": 1440,
+      "full_page": false
+    },
+    {
+      "file": "assets/shots/assistant-desktop.png",
+      "sha256": "f4b13428bf26303885a8704f19340f38001a45c40e1a8a377c87481e140529af",
+      "bytes": 138273,
+      "viewport": 1440,
+      "scroll_width": 1440,
+      "full_page": false
+    },
+    {
+      "file": "assets/shots/settings-desktop.png",
+      "sha256": "72293c574c69e325074e053e8ddd55cf44705d41e02a58277d98200c0735d5fb",
+      "bytes": 118444,
+      "viewport": 1440,
+      "scroll_width": 1440,
+      "full_page": false
+    },
+    {
+      "file": "assets/shots/not-found-404.png",
+      "sha256": "0bc3711e24a8786a6259e6c3c59215fcb2ce5869ccf03231b03a1ffd778ff6e3",
+      "bytes": 77056,
+      "viewport": 1440,
+      "scroll_width": 1440,
+      "full_page": false
+    },
+    {
+      "file": "assets/shots/stale-409.png",
+      "sha256": "956e1da8c8d7bfdb8e8a9121265e2dba316994b1ec15930b87733e098062659d",
+      "bytes": 120636,
+      "viewport": 1440,
+      "scroll_width": 1440,
+      "full_page": false
+    },
+    {
+      "file": "assets/shots/landing-mobile.png",
+      "sha256": "2a42640300fe181ac6aa5dd33de5875b8f2c67109e8a0fc4778193e0fc249cd0",
+      "bytes": 187972,
+      "viewport": 390,
+      "scroll_width": 390,
+      "full_page": false
+    },
+    {
+      "file": "assets/shots/workbench-mobile.png",
+      "sha256": "401c6232d1684734757ad42c936fa50aa79f021095971940ce2a4db2264d8f04",
+      "bytes": 161871,
+      "viewport": 390,
+      "scroll_width": 390,
+      "full_page": false
+    },
+    {
+      "file": "assets/shots/run-detail-mobile.png",
+      "sha256": "67a45184a9ca3a25989a22d14b237ed06d2061f6d8310b24cb870aa75bc99591",
+      "bytes": 143080,
+      "viewport": 390,
+      "scroll_width": 390,
+      "full_page": false
+    }
+  ]
+}
