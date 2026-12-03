@@ -144,3 +144,29 @@ def test_web_review_save_conflict_recovery_and_md(tmp_path, monkeypatch):
     md = client.get(f"/app/reviews/{review_id}.md")
     assert md.status_code == 200
     assert "旧页面这次编辑不能丢" in md.text
+
+
+class ObservationModel(FakeReviewModel):
+    """同一个决策器，只根据上一步 observation 决定下一步。"""
+
+    def plan_trace(self, context, history):
+        result = history[-1].get("result") or {}
+        counts = result.get("counts") or {}
+        if int(counts.get("uncovered_critical", 0)) > 0:
+            return {"action": "pending_gaps", "args": {}, "reason": "先看缺口明细"}
+        return {"action": "finish", "args": {}, "reason": "覆盖已足够"}
+
+
+def test_same_planner_changes_action_when_observation_changes():
+    covered = _schema()
+    covered["scenarios"].append(
+        {"field": "order_id", "kind": "boundary_min", "label": "最小值边界", "expected_code": ""}
+    )
+    gap_result = ai_review.run_review(_schema(), ObservationModel(), "fake-model")
+    covered_result = ai_review.run_review(covered, ObservationModel(), "fake-model")
+
+    gap_tools = [step["tool"] for step in gap_result["tool_trace"]]
+    covered_tools = [step["tool"] for step in covered_result["tool_trace"]]
+    assert gap_tools[:2] == ["schema_context", "pending_gaps"]
+    assert covered_tools[:2] == ["schema_context", "finish"]
+    assert gap_tools != covered_tools
