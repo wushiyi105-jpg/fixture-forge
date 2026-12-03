@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 from uuid import uuid4
@@ -11,8 +12,9 @@ from fastapi.responses import HTMLResponse, PlainTextResponse, RedirectResponse,
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
-from fixture_forge.adapters.db import init_db, store, workspace
+from fixture_forge.adapters.db import ReviewConflict, init_db, store, workspace
 from fixture_forge.adapters.model_api import OpenAICompatibleClient
+from fixture_forge.app.ai_review import ReviewError, review_markdown, run_review
 from fixture_forge.app.assistant import generate_draft
 from fixture_forge.app.bootstrap import ensure_seed
 from fixture_forge.app.service import FORM_KEYS, decode_export, execute, form_values
@@ -483,6 +485,125 @@ def test_ai(request: Request):
 def delete_ai_key():
     settings_store.delete_key()
     return RedirectResponse("/app/settings/ai?saved=1", status_code=303)
+
+
+def _review_page(
+    request: Request,
+    *,
+    review: dict[str, Any] | None = None,
+    schema: dict[str, Any] | None = None,
+    ai: dict[str, Any] | None = None,
+    error: str = "",
+    memo_body: str = "",
+    conflict: dict[str, Any] | None = None,
+    saved: bool = False,
+    status_code: int = 200,
+):
+    return TEMPLATES.TemplateResponse(
+        request,
+        "ai_review.html",
+        {
+            "ai": ai or settings_store.ai_view(),
+            "review": review,
+            "schema": schema,
+            "error": error,
+            "memo_body": memo_body,
+            "conflict": conflict,
+            "saved": saved,
+        },
+        status_code=status_code,
+    )
+
+
+def _load_review(review_id: str) -> dict[str, Any]:
+    record = store.get_review(review_id)
+    if record is None:
+        raise NotFound("复核记录不存在")
+    return record
+
+
+@app.get("/app/schemas/{schema_id}/ai-review", response_class=HTMLResponse)
+def review_consent(request: Request, schema_id: str):
+    schema = workspace.get_schema(schema_id)
+    if schema is None:
+        return TEMPLATES.TemplateResponse(request, "not_found.html", {"title": "模板不存在"}, status_code=404)
+    return _review_page(request, schema=schema)
+
+
+@app.post("/app/schemas/{schema_id}/ai-review", response_class=HTMLResponse)
+def review_run(request: Request, schema_id: str, confirm: str = Form("")):
+    ai = settings_store.ai_view()
+    schema = workspace.get_schema(schema_id)
+    if schema is None:
+        return TEMPLATES.TemplateResponse(request, "not_found.html", {"title": "模板不存在"}, status_code=404)
+    if confirm != "yes":
+        return _review_page(
+            request, schema=schema, ai=ai, error="请先核对发送范围并勾选确认，再发送给模型。"
+        )
+    config = settings_store.ai_config()
+    if config is None:
+        return _review_page(
+            request, schema=schema, ai=ai, error="尚未保存完整的 Base URL、模型名和 Key。"
+        )
+    client = build_model_client(config)
+    try:
+        result = run_review(schema, client, config["model"])
+    except ModelError as exc:
+        return _review_page(request, schema=schema, ai=ai, error=exc.message)
+    except ReviewError as exc:
+        return _review_page(request, schema=schema, ai=ai, error=str(exc))
+    review_id = store.save_review(result)
+    return RedirectResponse(f"/app/reviews/{review_id}", status_code=303)
+
+
+@app.get("/app/reviews/{review_id}.md")
+def review_export_md(request: Request, review_id: str):
+    try:
+        record = _load_review(review_id)
+    except NotFound:
+        return PlainTextResponse("复核记录不存在", status_code=404)
+    return PlainTextResponse(review_markdown(record), media_type="text/markdown; charset=utf-8")
+
+
+@app.get("/app/reviews/{review_id}", response_class=HTMLResponse)
+def review_result(request: Request, review_id: str, saved: int = 0):
+    try:
+        record = _load_review(review_id)
+    except NotFound:
+        return TEMPLATES.TemplateResponse(request, "not_found.html", {"title": "复核记录不存在"}, status_code=404)
+    return _review_page(request, review=record, saved=bool(saved))
+
+
+@app.post("/app/reviews/{review_id}/memo", response_class=HTMLResponse)
+def review_save_memo(
+    request: Request,
+    review_id: str,
+    memo_body: str = Form(""),
+    revision: int = Form(0),
+):
+    try:
+        record = _load_review(review_id)
+    except NotFound:
+        return TEMPLATES.TemplateResponse(request, "not_found.html", {"title": "复核记录不存在"}, status_code=404)
+    body = memo_body.strip()
+    if not body:
+        return _review_page(request, review=record, error="备忘录正文为空，未保存。", memo_body=body)
+    edited_at = datetime.now(timezone.utc).isoformat()
+    try:
+        store.update_review(review_id, revision, body, edited_at)
+    except ReviewConflict as exc:
+        current = getattr(exc, "current", revision)
+        fresh = store.get_review(review_id)
+        return _review_page(
+            request,
+            review=fresh,
+            error="复核备忘录已被其他会话保存，请核对后以当前版本为准。",
+            memo_body=body,
+            conflict={"current": current, "submitted": revision},
+            status_code=409,
+        )
+    fresh = store.get_review(review_id)
+    return _review_page(request, review=fresh, saved=True)
 
 
 @app.get("/health")

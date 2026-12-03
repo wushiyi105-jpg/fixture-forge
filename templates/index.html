@@ -14,6 +14,7 @@
       <span>{{ fields|length }} 字段 / {{ scenarios|length }} 场景</span>
     </div>
     {% if latest_run %}<a class="text-link" href="/app/runs/{{ latest_run.id }}">最近运行 {{ latest_run.created_at[:16].replace('T',' ') }} →</a>{% endif %}
+    {% if schema %}<a class="text-link" href="/app/schemas/{{ schema.id }}/ai-review">AI 复核 →</a>{% endif %}
   </div>
 </section>
 

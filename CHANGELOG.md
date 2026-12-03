@@ -1,5 +1,13 @@
 # 变更记录
 
+## 0.1.5 · 2026-12-03
+
+- 新增 AI 样本规格复核台：规划（受限只读工具、最多 5 步）、判断（pydantic 校验 + 领域风险下限 + 引用白名单）、解释（领域统计作为首条解释点，模型不改数字）、生成（可编辑备忘录 + revision 乐观锁 + 409 回填 + Markdown 导出）。
+- 四工具 `schema_context`/`pending_gaps`/`field_context`/`coverage_basis`；风险下限：关键字段（唯一/邮箱/日期/枚举/数值）未覆盖至少 high，仅有普通字段未覆盖至少 medium。
+- 复核记录复用旧 `records` 表（kind=`fixture-review`）；新增 `ai_review.py`、四阶段提示词、本地桩、Playwright 采集脚本与 `test_ai_review.py`。
+- 版本 `0.1.4 → 0.1.5`；测试 33 passed，coverage 79.55%，mypy 21 源文件 0 问题。
+- 导出样本合同版本仍为 `0.1.2`；tag/Release/证据 ZIP 并入最终批量交付，本轮不打 tag。
+
 ## 0.1.4 · 2026-12-02
 
 - 包级 mypy 进 CI：`uv run mypy fixture_forge` 作为独立 step，20 个源文件 0 问题。
