@@ -11,5 +11,5 @@ def test_demo_and_doctor_cli():
     assert "包哈希" in demo.output
     doctor = runner.invoke(app, ["doctor"])
     assert doctor.exit_code == 0, doctor.output
-    assert "version=0.1.8" in doctor.output
+    assert "version=0.1.9" in doctor.output
     assert "status=ok" in doctor.output
