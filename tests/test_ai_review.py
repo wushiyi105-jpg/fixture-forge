@@ -59,8 +59,26 @@ def _schema() -> dict:
         "version": "0.1.5",
         "revision": 1,
         "fields": [
-            {"name": "order_id", "type": "int", "nullable": False, "unique": True, "min": 1, "max": None, "enum": [], "label": "订单号"},
-            {"name": "customer", "type": "text", "nullable": True, "unique": False, "min": None, "max": None, "enum": [], "label": "客户"},
+            {
+                "name": "order_id",
+                "type": "int",
+                "nullable": False,
+                "unique": True,
+                "min": 1,
+                "max": None,
+                "enum": [],
+                "label": "订单号",
+            },
+            {
+                "name": "customer",
+                "type": "text",
+                "nullable": True,
+                "unique": False,
+                "min": None,
+                "max": None,
+                "enum": [],
+                "label": "客户",
+            },
         ],
         "scenarios": [
             {"field": "customer", "kind": "nullable_empty", "label": "可空留空", "expected_code": ""},
@@ -170,3 +188,58 @@ def test_same_planner_changes_action_when_observation_changes():
     assert gap_tools[:2] == ["schema_context", "pending_gaps"]
     assert covered_tools[:2] == ["schema_context", "finish"]
     assert gap_tools != covered_tools
+
+
+class FeedbackModel(FakeReviewModel):
+    """同一份模板里按首步工具计数和后续工具错误改选动作。"""
+
+    def plan_trace(self, context, history):
+        last = history[-1]
+        if last["tool"] == "schema_context":
+            counts = last.get("result", {}).get("counts") or {}
+            if int(counts.get("uncovered_critical", 0)) > 0:
+                return {"action": "pending_gaps", "args": {}, "reason": "读到关键缺口，读明细"}
+            return {"action": "finish", "args": {}, "reason": "工具返回无关键缺口，结束"}
+        if last["tool"] == "pending_gaps":
+            if last.get("error"):
+                return {"action": "coverage_basis", "args": {}, "reason": "缺口明细读取失败，改看覆盖依据"}
+            return {"action": "coverage_basis", "args": {}, "reason": "按缺口明细核对导出依据"}
+        return {"action": "finish", "args": {}, "reason": "资料足够"}
+
+
+def test_same_planner_branches_on_controlled_tool_result(monkeypatch):
+    schema = _schema()
+    real = ai_review.execute_tool
+    mode = {"value": "dirty"}
+
+    def controlled(name, args, context):
+        if name == "schema_context":
+            result = real(name, args, context)
+            if mode["value"] == "clean":
+                result["counts"] = {**result["counts"], "uncovered_critical": 0}
+            return result
+        if name == "pending_gaps":
+            if mode["value"] == "error":
+                raise ai_review.ReviewError("缺口明细暂时不可读")
+            if mode["value"] == "clean":
+                return {"gaps": [], "count": 0, "summary": "所有字段都已有场景覆盖。"}
+        return real(name, args, context)
+
+    monkeypatch.setattr(ai_review, "execute_tool", controlled)
+    model = FeedbackModel()
+
+    dirty = ai_review.run_review(schema, model, "fake-model")
+    assert dirty["tool_trace"][0]["result"]["counts"]["uncovered_critical"] > 0
+    assert dirty["tool_trace"][1]["tool"] == "pending_gaps"
+    assert dirty["tool_trace"][2]["tool"] == "coverage_basis"
+
+    mode["value"] = "clean"
+    clean = ai_review.run_review(schema, model, "fake-model")
+    assert clean["tool_trace"][0]["result"]["counts"]["uncovered_critical"] == 0
+    assert clean["tool_trace"][1]["tool"] == "finish"
+
+    mode["value"] = "error"
+    failed = ai_review.run_review(schema, model, "fake-model")
+    assert failed["tool_trace"][1]["tool"] == "pending_gaps"
+    assert "不可读" in failed["tool_trace"][1]["error"]
+    assert failed["tool_trace"][2]["tool"] == "coverage_basis"
