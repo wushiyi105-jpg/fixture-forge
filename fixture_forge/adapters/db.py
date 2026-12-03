@@ -95,6 +95,8 @@ class SqlStore:
 
     def save(self, kind: str, status: str, fields: dict[str, Any], result: dict[str, Any], record_id: str) -> str:
         with SessionLocal.begin() as db:
+            if db.get(Record, record_id) is not None:
+                return record_id
             db.add(Record(id=record_id, kind=kind, status=status, fields=fields, result=result))
         return record_id
 
@@ -134,6 +136,8 @@ class SqlStore:
         result["revision"] = 1
         fields = {"source_schema_id": result.get("source_schema_id", "")}
         with SessionLocal.begin() as db:
+            if db.get(Record, review_id) is not None:
+                return review_id
             db.add(Record(id=review_id, kind="fixture-review", status="ok", fields=fields, result=result))
         return review_id
 

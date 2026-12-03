@@ -1,6 +1,6 @@
 [project]
 name = "fixture-forge"
-version = "0.1.7"
+version = "0.1.8"
 description = "固定种子样本工坊：字段规格、边界场景、期望错误与可追溯导出。"
 readme = "README.md"
 requires-python = ">=3.10"

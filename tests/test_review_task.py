@@ -16,6 +16,11 @@ from fixture_forge.iface.config import PRODUCT
 from fixture_forge.iface.settings_store import SettingsStore
 from fixture_forge.ports.model_client import ModelError
 
+
+def _fp() -> str:
+    from fixture_forge.iface import web
+    return web.review_task.config_fingerprint(web.settings_store.ai_config() or {})
+
 CONFIG = {"base_url": "https://api.example.com/v1", "model": "fake-model", "api_key": "sk-test"}
 
 
@@ -86,8 +91,7 @@ def test_failure_resumes_without_replaying_finished_tool(monkeypatch):
     assert state["status"] == "paused"
     assert executed == ["schema_context"]
 
-    state["status"] = "running"
-    state["last_error"] = ""
+    state = review_task.resume_task(state)
     state = _drive(state, schema, model)
     assert state["status"] == "done"
     assert executed == ["schema_context"]
@@ -182,7 +186,7 @@ def test_web_task_resume_finishes_and_saves_review(tmp_path, monkeypatch):
     assert "本次请求目的地" in consent.text
     assert "api.example.com" in consent.text
 
-    started = client.post(f"/app/schemas/{schema_id}/ai-review", data={"confirm": "yes"})
+    started = client.post(f"/app/schemas/{schema_id}/ai-review", data={"confirm": "yes", "config_fingerprint": _fp()})
     assert started.status_code == 303
     location = started.headers["location"]
     assert "/app/review-tasks/" in location
@@ -202,7 +206,7 @@ def test_web_task_resume_finishes_and_saves_review(tmp_path, monkeypatch):
 def test_web_task_cancel_advance_reconfirm_and_missing(tmp_path, monkeypatch):
     holder = {"model": FailAlways()}
     client, schema_id = _web_client(tmp_path, monkeypatch, holder)
-    started = client.post(f"/app/schemas/{schema_id}/ai-review", data={"confirm": "yes"})
+    started = client.post(f"/app/schemas/{schema_id}/ai-review", data={"confirm": "yes", "config_fingerprint": _fp()})
     location = started.headers["location"]
     task_id = location.rsplit("/", 1)[-1]
 
