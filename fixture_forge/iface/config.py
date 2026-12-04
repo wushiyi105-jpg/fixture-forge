@@ -8,7 +8,7 @@ from fixture_forge.domain.schema import KIND_CODES, KIND_LABELS, SCENARIO_KINDS,
 PRODUCT: dict[str, Any] = {
     "name": "Fixture Forge",
     "cn": "样本工坊",
-    "version": "0.1.10",
+    "version": "0.1.11",
     "scope": "local",
     "slug": "fixture-forge",
     "pkg": "fixture_forge",
