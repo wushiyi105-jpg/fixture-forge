@@ -6,10 +6,12 @@ import threading
 
 import pytest
 
-from fixture_forge.adapters.db import Record, SessionLocal
+from fixture_forge.adapters.db import Base, Record, SessionLocal, engine
 from fixture_forge.app import review_task
 
 CONFIG = {"base_url": "https://api.example.com/v1", "model": "fake-model", "api_key": "sk-test"}
+
+Base.metadata.create_all(engine)
 
 
 def _checkpoint(_state, _version):
